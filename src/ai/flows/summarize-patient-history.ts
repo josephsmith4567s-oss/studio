@@ -1,0 +1,48 @@
+'use server';
+/**
+ * @fileOverview An AI agent that summarizes a patient's medical history.
+ *
+ * - summarizePatientHistory - A function that summarizes the patient history.
+ * - SummarizePatientHistoryInput - The input type for the summarizePatientHistory function.
+ * - SummarizePatientHistoryOutput - The return type for the summarizePatientHistory function.
+ */
+
+import {ai} from '@/ai/genkit';
+import {z} from 'genkit';
+
+const SummarizePatientHistoryInputSchema = z.object({
+  medicalHistory: z
+    .string()
+    .describe('The medical history of the patient, including symptoms, diagnoses, and treatments.'),
+});
+export type SummarizePatientHistoryInput = z.infer<typeof SummarizePatientHistoryInputSchema>;
+
+const SummarizePatientHistoryOutputSchema = z.object({
+  summary: z.string().describe('A concise summary of the patient medical history.'),
+});
+export type SummarizePatientHistoryOutput = z.infer<typeof SummarizePatientHistoryOutputSchema>;
+
+export async function summarizePatientHistory(
+  input: SummarizePatientHistoryInput
+): Promise<SummarizePatientHistoryOutput> {
+  return summarizePatientHistoryFlow(input);
+}
+
+const prompt = ai.definePrompt({
+  name: 'summarizePatientHistoryPrompt',
+  input: {schema: SummarizePatientHistoryInputSchema},
+  output: {schema: SummarizePatientHistoryOutputSchema},
+  prompt: `You are an expert medical summarizer. Please provide a concise summary of the following medical history:\n\n{{{medicalHistory}}}`,
+});
+
+const summarizePatientHistoryFlow = ai.defineFlow(
+  {
+    name: 'summarizePatientHistoryFlow',
+    inputSchema: SummarizePatientHistoryInputSchema,
+    outputSchema: SummarizePatientHistoryOutputSchema,
+  },
+  async input => {
+    const {output} = await prompt(input);
+    return output!;
+  }
+);
