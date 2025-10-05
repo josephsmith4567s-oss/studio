@@ -14,7 +14,7 @@ export default function DashboardLoading() {
         <Skeleton className="h-4 w-80 mt-2" />
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card className="lg:col-span-1">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <Skeleton className="h-4 w-1/3" />
@@ -23,6 +23,19 @@ export default function DashboardLoading() {
           <CardContent>
             <Skeleton className="h-8 w-1/4" />
             <Skeleton className="h-3 w-1/2 mt-1" />
+          </CardContent>
+        </Card>
+
+        <Card className="lg:col-span-1">
+          <CardHeader>
+            <Skeleton className="h-5 w-1/2" />
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <Skeleton className="h-5 w-full" />
+            <div className="flex gap-2">
+                <Skeleton className="h-8 w-full" />
+                <Skeleton className="h-8 w-full" />
+            </div>
           </CardContent>
         </Card>
 

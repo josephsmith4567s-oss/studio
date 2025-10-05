@@ -4,11 +4,10 @@ import { useMemo } from 'react';
 import Link from 'next/link';
 import {
   Users,
-  PlusCircle,
+  UserPlus,
   ClipboardEdit,
   ArrowRight,
-  TrendingUp,
-  UserPlus,
+  CalendarIcon,
 } from 'lucide-react';
 import { useCollection } from 'react-firebase-hooks/firestore';
 import { collection, query, where, limit, orderBy } from 'firebase/firestore';
@@ -133,7 +132,7 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card className="lg:col-span-1 transform transition-transform duration-300 hover:scale-105 hover:shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
@@ -152,6 +151,25 @@ export default function DashboardPage() {
             </p>
           </CardContent>
         </Card>
+        
+         <Card className="lg:col-span-1 transform transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+            <CardHeader>
+                <CardTitle>Próxima Cita</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+                <div className="flex items-center gap-2">
+                    <CalendarIcon className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                        <p className="text-sm font-semibold">{format(new Date(), "EEEE, d 'de' MMMM", { locale: es })}</p>
+                        <p className="text-xs text-muted-foreground">10:00 AM - con Ana Pérez (Telemedicina)</p>
+                    </div>
+                </div>
+                 <div className="flex gap-2 pt-2">
+                    <Button size="sm" className="w-full">Unirse</Button>
+                    <Button size="sm" variant="outline" className="w-full">Reprogramar</Button>
+                 </div>
+            </CardContent>
+         </Card>
         
         <Card className="lg:col-span-2 transform transition-transform duration-300 hover:scale-105 hover:shadow-lg">
           <CardHeader>
@@ -297,8 +315,10 @@ export default function DashboardPage() {
             )}
             {recentError && (
               <div className="text-center text-red-500 py-8">
-                Error al cargar pacientes recientes. Revisa la consola para crear
-                el índice de Firestore.
+                Error al cargar pacientes recientes. Por favor, revisa la consola para crear el índice de Firestore.
+                 <pre className="mt-2 text-xs text-left bg-slate-100 p-2 rounded">
+                  {JSON.stringify(recentError, null, 2)}
+                </pre>
               </div>
             )}
           </div>
