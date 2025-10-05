@@ -10,7 +10,6 @@ import {
   Search,
   Settings,
   Users,
-  Wallet,
 } from 'lucide-react';
 
 import {
@@ -34,7 +33,6 @@ const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/patients', icon: Users, label: 'Patients' },
   { href: '/schedule', icon: Calendar, label: 'Schedule' },
-  { href: '/billing', icon: Wallet, label: 'Billing' },
   { href: '/messages', icon: MessageSquare, label: 'Messages' },
 ];
 
