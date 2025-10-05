@@ -16,26 +16,24 @@ import { Sparkles, Bot } from 'lucide-react';
 import { suggestDiagnosis, type DiagnosisHypothesis } from '@/ai/flows/suggest-diagnosis';
 import { Skeleton } from '@/components/ui/skeleton';
 
+// Definición ampliada de las etiquetas de los campos del formulario
 const fieldLabels: Record<string, string> = {
   estadoCivil: "Estado civil",
   escolaridadOcupacion: "Escolaridad / Ocupación",
   personaResponsable: "Persona responsable o acompañante",
+  psicograma: "Psicograma (Personas con las que vive)",
   motivoConsulta: "Motivo de consulta",
   historiaProblemaActual: "Historia del problema actual",
-  antecedentesMedicos: "Antecedentes médicos y neurológicos",
-  antecedentesPsicologicos: "Antecedentes psicológicos / psiquiátricos",
-  desarrolloEvolutivo: "Desarrollo evolutivo",
-  habitos: "Hábitos (sueño, alimentación, etc.)",
-  antecedentesFamiliares: "Estructura familiar",
-  dinamicaFamiliar: "Dinámica y roles familiares",
-  historiaSaludMentalFamiliar: "Historia de salud mental familiar",
-  historiaAcademicaLaboral: "Historia académica y/o laboral",
-  areaSocialEmocional: "Área social y emocional",
-  aparienciaConducta: "Apariencia, conducta, lenguaje",
-  animoAfecto: "Estado de ánimo y afecto",
-  pensamiento: "Pensamiento (contenido y forma)",
-  orientacionMemoria: "Orientación, memoria, juicio e insight",
-  pruebasAplicadas: "Pruebas psicológicas aplicadas",
+  factoresDesencadenantes: "Factores desencadenantes",
+  soporteAndamiaje: "Soporte (Andamiaje) Familiar, Social, Laboral y Personal",
+  historiaDirecta: "Historia directa de la dinámica del cuadro clínico",
+  historiaGeneral: "Historia General o Contexto de Vida",
+  conclusionesEvidentes: "Conclusiones Evidentes",
+  conclusionesHipoteticas: "Conclusiones Hipotéticas",
+  pronosticoSinTerapia: "Pronóstico Sin Psicoterapia",
+  pronosticoConTerapia: "Pronóstico Con Psicoterapia",
+  analisisSemiotico: "Análisis Semiótico (Observación Conductual)",
+  propositos: "Propósitos Terapéuticos Iniciales",
 };
 
 
@@ -73,8 +71,9 @@ export function DiagnosisTool() {
   const handleGenerateHypothesis = async () => {
     const formValues = getValues();
     
+    // Construcción de las notas estructuradas
     const consultationNotes = Object.entries(formValues)
-      .filter(([key, value]) => fieldLabels.hasOwnProperty(key) && typeof value === 'string' && value.trim() !== '')
+      .filter(([key, value]) => fieldLabels[key] && typeof value === 'string' && value.trim() !== '')
       .map(([key, value]) => {
         const label = fieldLabels[key];
         return `## ${label}:\n${value}`;
@@ -86,7 +85,7 @@ export function DiagnosisTool() {
         variant: 'destructive',
         title: 'Notas insuficientes',
         description:
-          'Por favor, rellene las secciones de la consulta para generar una hipótesis. La IA necesita información para trabajar.',
+          'Por favor, rellene las secciones de la entrevista para generar una hipótesis. La IA necesita información para trabajar.',
       });
       return;
     }
@@ -122,7 +121,7 @@ export function DiagnosisTool() {
             Asistente de Diagnóstico (DSM-5 / CIE-10)
         </CardTitle>
         <CardDescription>
-            Utilice la IA para generar posibles hipótesis diagnósticas. El asistente analizará automáticamente **todas las notas que ha rellenado** en el formulario.
+            Utilice la IA para generar posibles hipótesis diagnósticas. El asistente analizará automáticamente **todas las notas que ha rellenado** en el formulario de entrevista.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

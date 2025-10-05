@@ -57,31 +57,23 @@ export default function InterviewPage() {
   const patientId = params.id as string;
   
   const methods = useForm({
-    // Default values aligned with the new structure
     defaultValues: {
       estadoCivil: '',
       escolaridadOcupacion: '',
       personaResponsable: '',
+      psicograma: '',
       motivoConsulta: '',
       historiaProblemaActual: '',
-      antecedentesMedicos: '',
-      antecedentesPsicologicos: '',
-      desarrolloEvolutivo: '',
-      habitos: '',
-      antecedentesFamiliares: '',
-      dinamicaFamiliar: '',
-      historiaSaludMentalFamiliar: '',
-      historiaAcademicaLaboral: '',
-      areaSocialEmocional: '',
-      aparienciaConducta: '',
-      animoAfecto: '',
-      pensamiento: '',
-      orientacionMemoria: '',
-      pruebasAplicadas: '',
-      diagnosticoClinico: '',
-      formulacionClinica: '',
-      planTratamiento: '',
-      objetivosTerapeuticos: '',
+      factoresDesencadenantes: '',
+      soporteAndamiaje: '',
+      historiaDirecta: '',
+      historiaGeneral: '',
+      conclusionesEvidentes: '',
+      conclusionesHipoteticas: '',
+      pronosticoSinTerapia: '',
+      pronosticoConTerapia: '',
+      analisisSemiotico: '',
+      propositos: '',
       consentimientoInformadoTexto: '',
     }
   });
@@ -116,19 +108,19 @@ export default function InterviewPage() {
                   <AvatarFallback>{patient.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>
-                    <CardTitle>Protocolo de Consulta para: {patient.name}</CardTitle>
+                    <CardTitle>Entrevista Inicial para: {patient.name}</CardTitle>
                     <CardDescription>
-                      Historia clínica estructurada para la evaluación integral del paciente.
+                      Protocolo de evaluación integral para la primera consulta del paciente.
                     </CardDescription>
                 </div>
             </div>
           </CardHeader>
           <CardContent>
-            <Accordion type="multiple" className="w-full" defaultValue={['item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-6', 'item-7', 'item-8', 'item-9', 'item-10', 'item-11', 'item-12']}>
+            <Accordion type="multiple" className="w-full" defaultValue={['item-1', 'item-2', 'item-3']}>
               
               <AccordionItem value="item-1">
                 <AccordionTrigger className="text-lg font-semibold">
-                  1. Datos de identificación
+                  1. Datos de identificación y Rapport
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -198,121 +190,107 @@ export default function InterviewPage() {
                    </div>
                 </AccordionContent>
               </AccordionItem>
-
-              <AccordionItem value="item-2">
+              
+               <AccordionItem value="item-2">
                 <AccordionTrigger className="text-lg font-semibold">
-                  2. Motivo de consulta
+                  2. Psicograma
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormField control={methods.control} name="motivoConsulta" render={({ field }) => (<FormItem><FormLabel>Descripción breve del problema según el paciente o remitente.</FormLabel><FormControl><Textarea placeholder="Registre la respuesta del paciente aquí..." {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="psicograma" render={({ field }) => (<FormItem><FormLabel>Tabla con información de las personas con las que vive el paciente.</FormLabel><FormDescription>Registre: Nombre, Parentesco, Edad, Ocupación, Escolaridad, Carácter, Sentimiento y Relación.</FormDescription><FormControl><Textarea placeholder="Ejemplo: Ana García | Madre | 52 | Ama de casa | Preparatoria | Ansiosa | Preocupación | Distante" {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-3">
                 <AccordionTrigger className="text-lg font-semibold">
-                  3. Historia del problema actual
+                  3. Motivo de Consulta
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormField control={methods.control} name="historiaProblemaActual" render={({ field }) => (<FormItem><FormLabel>Inicio, duración, evolución, factores agravantes/mejoría, tratamientos previos.</FormLabel><FormControl><Textarea placeholder="Detalle la cronología y el contexto del problema..." {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="motivoConsulta" render={({ field }) => (<FormItem><FormLabel>¿Qué fue lo último que ocurrió para decidir venir? (Frecuencia, duración, intensidad)</FormLabel><FormControl><Textarea placeholder="Registre la respuesta del paciente aquí..." {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-4">
                 <AccordionTrigger className="text-lg font-semibold">
-                  4. Antecedentes personales
+                  4. Exploración del Cuadro Clínico
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                  <FormField control={methods.control} name="antecedentesMedicos" render={({ field }) => (<FormItem><FormLabel>Médicos y neurológicos (enfermedades, accidentes, medicación)</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
-                  <FormField control={methods.control} name="antecedentesPsicologicos" render={({ field }) => (<FormItem><FormLabel>Psicológicos / psiquiátricos previos</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
-                  <FormField control={methods.control} name="desarrolloEvolutivo" render={({ field }) => (<FormItem><FormLabel>Desarrollo evolutivo (embarazo, parto, hitos del desarrollo)</FormLabel><FormControl><Textarea placeholder="Relevante en niños/adolescentes, pero también puede ser útil en adultos..." {...field}/></FormControl></FormItem>)} />
-                  <FormField control={methods.control} name="habitos" render={({ field }) => (<FormItem><FormLabel>Hábitos (sueño, alimentación, consumo de sustancias)</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
+                  <FormField control={methods.control} name="historiaProblemaActual" render={({ field }) => (<FormItem><FormLabel>Historia del problema (cómo fue la última vez, desde cuándo, qué ocurría antes).</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
+                   <FormField control={methods.control} name="factoresDesencadenantes" render={({ field }) => (<FormItem><FormLabel>Factores desencadenantes o asociados (Familia, Pareja, Amistades, Escuela, Trabajo, Salud Física).</FormLabel><FormControl><Textarea placeholder="Describa cómo cada factor se asocia al problema..." {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-5">
                 <AccordionTrigger className="text-lg font-semibold">
-                  5. Antecedentes familiares
+                  5. Soporte (Andamiaje)
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormField control={methods.control} name="antecedentesFamiliares" render={({ field }) => (<FormItem><FormLabel>Estructura familiar (genograma opcional)</FormLabel><FormControl><Textarea placeholder="Describa quiénes componen la familia nuclear y extensa..." {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="dinamicaFamiliar" render={({ field }) => (<FormItem><FormLabel>Dinámica y roles</FormLabel><FormControl><Textarea placeholder="¿Cómo es la relación entre los miembros? ¿Hay conflictos?" {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="historiaSaludMentalFamiliar" render={({ field }) => (<FormItem><FormLabel>Historia de salud mental o enfermedades hereditarias</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="soporteAndamiaje" render={({ field }) => (<FormItem><FormLabel>Soporte Familiar, Social, Laboral y Personal.</FormLabel><FormDescription>Autovaloración, sueños, satisfacción conyugal/laboral, personas que le dan tranquilidad, actividades gratificantes, rutina semanal.</FormDescription><FormControl><Textarea placeholder="Describa las redes de apoyo y recursos personales del paciente..." {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
               </AccordionItem>
 
                <AccordionItem value="item-6">
                 <AccordionTrigger className="text-lg font-semibold">
-                  6. Historia académica y/o laboral
+                  6. Historia Directa y General
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormField control={methods.control} name="historiaAcademicaLaboral" render={({ field }) => (<FormItem><FormLabel>Rendimiento, relaciones, logros o conflictos.</FormLabel><FormControl><Textarea placeholder="Describa la trayectoria y satisfacción en estas áreas..." {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="historiaDirecta" render={({ field }) => (<FormItem><FormLabel>Historia directa de la dinámica del cuadro clínico.</FormLabel><FormControl><Textarea placeholder="Concatenación de eventos y factores relacionados con el problema..." {...field}/></FormControl></FormItem>)} />
+                     <FormField control={methods.control} name="historiaGeneral" render={({ field }) => (<FormItem><FormLabel>Historia General o Contexto de Vida por Etapas.</FormLabel><FormDescription>Infancia, Niñez, Adolescencia, Juventud, Adultez (Salud, Familia, Pareja, Amistades, Escuela, Trabajo, Personalidad).</FormDescription><FormControl><Textarea placeholder="Describa la trayectoria de vida del paciente..." {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-7">
                 <AccordionTrigger className="text-lg font-semibold">
-                  7. Área social y emocional
+                  7. Conclusiones
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormField control={methods.control} name="areaSocialEmocional" render={({ field }) => (<FormItem><FormLabel>Relaciones interpersonales, actividades recreativas, red de apoyo.</FormLabel><FormControl><Textarea placeholder="¿Cómo son sus relaciones con amigos, pareja? ¿Tiene hobbies? ¿En quién se apoya?" {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="conclusionesEvidentes" render={({ field }) => (<FormItem><FormLabel>a) Conclusiones Evidentes (lo claro)</FormLabel><FormControl><Textarea placeholder="Descripción del problema, dinámica, causas, mantenimiento..." {...field}/></FormControl></FormItem>)} />
+                     <FormField control={methods.control} name="conclusionesHipoteticas" render={({ field }) => (<FormItem><FormLabel>b) Conclusiones Hipotéticas (lo por comprobar)</FormLabel><FormControl><Textarea placeholder="Misma estructura, pero con factores que requieren verificación..." {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-8">
                 <AccordionTrigger className="text-lg font-semibold">
-                  8. Evaluación del estado mental (Mental Status Exam)
+                  8. Pronósticos
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormField control={methods.control} name="aparienciaConducta" render={({ field }) => (<FormItem><FormLabel>Apariencia, conducta, lenguaje</FormLabel><FormControl><Textarea placeholder="Observe y describa..." {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="animoAfecto" render={({ field }) => (<FormItem><FormLabel>Estado de ánimo y afecto</FormLabel><FormControl><Textarea placeholder="¿Cómo refiere sentirse? ¿Cómo se observa su expresión emocional?" {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="pensamiento" render={({ field }) => (<FormItem><FormLabel>Pensamiento (contenido y forma)</FormLabel><FormControl><Textarea placeholder="¿Ideas delirantes, obsesivas? ¿Curso del pensamiento coherente?" {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="orientacionMemoria" render={({ field }) => (<FormItem><FormLabel>Orientación, memoria, juicio e insight</FormLabel><FormControl><Textarea placeholder="Orientación en tiempo, espacio y persona. Memoria a corto/largo plazo. Capacidad de juicio y conciencia de enfermedad." {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="pronosticoSinTerapia" render={({ field }) => (<FormItem><FormLabel>a) Pronóstico Sin Psicoterapia</FormLabel><FormDescription>Tendencias (proclive, estancado, declive) y escenarios a corto, mediano, largo plazo.</FormDescription><FormControl><Textarea placeholder="Describa la posible evolución sin intervención..." {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="pronosticoConTerapia" render={({ field }) => (<FormItem><FormLabel>b) Pronóstico Con Psicoterapia</FormLabel><FormDescription>Recursos positivos y escenarios ideales y mínimos esperados.</FormDescription><FormControl><Textarea placeholder="Describa la posible evolución con intervención..." {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
               </AccordionItem>
 
-              <AccordionItem value="item-9">
+               <AccordionItem value="item-9">
                 <AccordionTrigger className="text-lg font-semibold">
-                  9. Pruebas psicológicas aplicadas
+                  9. Asistente de Diagnóstico (DSM-5 / CIE-10) y Análisis Semiótico
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormField control={methods.control} name="pruebasAplicadas" render={({ field }) => (<FormItem><FormLabel>Nombre de pruebas y resultados relevantes (si corresponde).</FormLabel><FormControl><Textarea placeholder="Ej: BDI-II: 25 (Depresión moderada)..." {...field}/></FormControl></FormItem>)} />
+                    <FormDescription>Utilice el asistente de IA para generar hipótesis basadas en TODA la información recopilada en el formulario.</FormDescription>
+                    <DiagnosisTool />
+                    <FormField control={methods.control} name="analisisSemiotico" render={({ field }) => (<FormItem><FormLabel>Análisis Semiótico (Observación Conductual)</FormLabel><FormDescription>Aspecto, arreglo personal, comportamiento, emociones, lenguaje, postura, empatía.</FormDescription><FormControl><Textarea placeholder="Registre sus observaciones..." {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-10">
                 <AccordionTrigger className="text-lg font-semibold">
-                  10. Diagnóstico y Asistente de IA
+                  10. Generación de Propósitos
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormDescription>Utilice el asistente de IA para generar hipótesis o registre su diagnóstico manualmente.</FormDescription>
-                    <DiagnosisTool />
-                    <FormField control={methods.control} name="diagnosticoClinico" render={({ field }) => (<FormItem><FormLabel>Diagnóstico clínico (DSM-5 / CIE-11)</FormLabel><FormControl><Textarea placeholder="Registre el diagnóstico final..." {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="formulacionClinica" render={({ field }) => (<FormItem><FormLabel>Formulación clínica (hipótesis integradora)</FormLabel><FormControl><Textarea placeholder="Una narrativa que explique el problema del paciente integrando todos los datos..." {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="propositos" render={({ field }) => (<FormItem><FormLabel>De 2 a 6 propósitos concretos y realizables.</FormLabel><FormControl><Textarea placeholder="Ej: 1. Aprender a poner límites con su familia. 2. Realizar actividad física 3 veces por semana..." {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
               </AccordionItem>
-
+              
               <AccordionItem value="item-11">
                 <AccordionTrigger className="text-lg font-semibold">
-                  11. Plan de tratamiento / recomendaciones
+                  11. Plan de Tratamiento y Consentimiento
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormField control={methods.control} name="planTratamiento" render={({ field }) => (<FormItem><FormLabel>Tipo de intervención propuesta</FormLabel><FormControl><Textarea placeholder="Ej: Terapia Cognitivo-Conductual, Terapia Sistémica..." {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="objetivosTerapeuticos" render={({ field }) => (<FormItem><FormLabel>Objetivos terapéuticos</FormLabel><FormControl><Textarea placeholder="Defina los objetivos a corto y largo plazo..." {...field}/></FormControl></FormItem>)} />
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-12">
-                <AccordionTrigger className="text-lg font-semibold">
-                  12. Consentimiento informado
-                </AccordionTrigger>
-                <AccordionContent className="space-y-4 pt-2">
+                     <FormField control={methods.control} name="planTratamiento" render={({ field }) => (<FormItem><FormLabel>Plan de intervención propuesto</FormLabel><FormControl><Textarea placeholder="Ej: Terapia Cognitivo-Conductual, Terapia Sistémica..." {...field}/></FormControl></FormItem>)} />
                     <InformedConsentTool patient={patient} />
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
             
             <div className="mt-8 flex justify-end">
-                <Button type="submit" size="lg">Guardar Consulta</Button>
+                <Button type="submit" size="lg">Guardar Entrevista Inicial</Button>
             </div>
           </CardContent>
         </Card>
