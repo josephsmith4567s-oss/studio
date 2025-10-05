@@ -60,13 +60,13 @@ export default function LoginPage() {
 
   return (
     <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 xl:min-h-screen">
-      <div className="flex items-center justify-center py-12">
-        <div className="mx-auto grid w-[350px] gap-6">
-          <div className="grid gap-2 text-center">
-            <Logo className="justify-center mb-4" />
-            <h1 className="text-3xl font-bold font-headline">Iniciar Sesión</h1>
+      <div className="flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto grid w-[400px] gap-8">
+          <div className="grid gap-4">
+             <Logo className="mb-4" />
+            <h1 className="text-3xl font-bold font-headline">Accede a tu cuenta</h1>
             <p className="text-balance text-muted-foreground">
-              Ingresa tu email para iniciar sesión en tu cuenta
+              Nos alegramos de verte de nuevo por aquí.
             </p>
           </div>
            {error && (
@@ -75,8 +75,8 @@ export default function LoginPage() {
                 <AlertDescription>{error}</AlertDescription>
              </Alert>
            )}
-          <form onSubmit={handleLogin} className="grid gap-4">
-            <div className="grid gap-2">
+          <form onSubmit={handleLogin} className="grid gap-6">
+            <div className="grid gap-3">
               <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
@@ -86,14 +86,15 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={loading}
+                className="h-11"
               />
             </div>
-            <div className="grid gap-2">
+            <div className="grid gap-3">
               <div className="flex items-center">
                 <Label htmlFor="password">Contraseña</Label>
                 <Link
                   href="#"
-                  className="ml-auto inline-block text-sm underline"
+                  className="ml-auto inline-block text-sm text-primary/80 hover:text-primary hover:underline"
                 >
                   ¿Olvidaste tu contraseña?
                 </Link>
@@ -105,9 +106,10 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={loading}
+                className="h-11"
               />
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className="w-full h-11 text-base" disabled={loading}>
               {loading ? 'Iniciando Sesión...' : 'Iniciar Sesión'}
             </Button>
           </form>
