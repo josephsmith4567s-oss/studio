@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/summarize-patient-history.ts';
 import '@/ai/flows/suggest-diagnosis.ts';
+import '@/ai/flows/generate-consent.ts';

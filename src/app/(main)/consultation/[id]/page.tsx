@@ -28,6 +28,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { FormField, FormItem, FormControl, FormLabel, FormDescription } from '@/components/ui/form';
 import { DiagnosisTool } from './diagnosis-tool';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { InformedConsentTool } from './informed-consent-tool';
 
 function ConsultationLoading() {
   return (
@@ -81,7 +82,7 @@ export default function InterviewPage() {
       formulacionClinica: '',
       planTratamiento: '',
       objetivosTerapeuticos: '',
-      consentimientoInformado: null,
+      consentimientoInformadoTexto: '',
     }
   });
 
@@ -123,7 +124,7 @@ export default function InterviewPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <Accordion type="multiple" className="w-full" defaultValue={['item-1', 'item-2', 'item-3']}>
+            <Accordion type="multiple" className="w-full" defaultValue={['item-1', 'item-2', 'item-3', 'item-4', 'item-5', 'item-6', 'item-7', 'item-8', 'item-9', 'item-10', 'item-11', 'item-12']}>
               
               <AccordionItem value="item-1">
                 <AccordionTrigger className="text-lg font-semibold">
@@ -305,19 +306,7 @@ export default function InterviewPage() {
                   12. Consentimiento informado
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormField
-                        control={methods.control}
-                        name="consentimientoInformado"
-                        render={({field}) => (
-                            <FormItem>
-                                <FormLabel>Autorización del paciente o tutor legal</FormLabel>
-                                <FormControl>
-                                    <Input type="file" onChange={(e) => field.onChange(e.target.files)}/>
-                                </FormControl>
-                                <FormDescription>Adjunte el documento de consentimiento informado firmado.</FormDescription>
-                            </FormItem>
-                        )}
-                    />
+                    <InformedConsentTool patient={patient} />
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
