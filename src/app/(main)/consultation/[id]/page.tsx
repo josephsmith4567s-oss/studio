@@ -176,8 +176,19 @@ export default function InterviewPage() {
                   </div>
                   <div className="space-y-2">
                     <h3 className="font-medium">Checklist de Materiales</h3>
-                    <div className="pl-4 space-y-4">
-                        <FormField control={methods.control} name="matConsentimiento" render={({ field }) => (<FormItem><FormLabel>Formularios de consentimiento informado</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl></FormItem>)} />
+                     <div className="pl-4 space-y-4">
+                        <FormField
+                            control={methods.control}
+                            name="matConsentimiento"
+                            render={({field}) => (
+                                <FormItem>
+                                    <FormLabel>Formularios de consentimiento informado</FormLabel>
+                                    <FormControl>
+                                        <Input type="file" onChange={(e) => field.onChange(e.target.files)}/>
+                                    </FormControl>
+                                </FormItem>
+                            )}
+                        />
                         <div className="flex items-center space-x-2">
                             <FormField control={methods.control} name="matReloj" render={({ field }) => (<FormItem className="flex items-center space-x-2"><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl><FormLabel>Reloj</FormLabel></FormItem>)} />
                         </div>
@@ -262,25 +273,29 @@ export default function InterviewPage() {
                     </div>
                 </AccordionContent>
               </AccordionItem>
-
-              <AccordionItem value="item-5">
-                <AccordionTrigger className="text-lg font-semibold">
-                  SECCIÓN 5: POST-CONSULTA Y ASISTENTE DE IA
-                </AccordionTrigger>
-                <AccordionContent className="space-y-4 pt-2">
-                    <p className="text-sm text-muted-foreground">
-                        Tareas del Psicólogo y Herramientas de IA.
-                    </p>
-                    <FormField control={methods.control} name="registroHistoria" render={({ field }) => (<FormItem><FormLabel>Registro en Historia Clínica</FormLabel><FormControl><Textarea placeholder="Completar la documentación de forma objetiva y precisa." {...field}/></FormControl></FormItem>)} />
-                    
-                    <DiagnosisTool />
-
-                    <FormField control={methods.control} name="planificacionSesion" render={({ field }) => (<FormItem><FormLabel>Planificación de la Próxima Sesión</FormLabel><FormControl><Textarea placeholder="Preparar la primera sesión de intervención centrada en [Objetivo 1]." {...field}/></FormControl></FormItem>)} />
-                </AccordionContent>
-              </AccordionItem>
             </Accordion>
-            <div className="flex justify-end mt-6">
-                <Button type="submit">Guardar Consulta</Button>
+            
+            <div className="mt-6 space-y-6">
+                 <Accordion type="single" collapsible className="w-full">
+                     <AccordionItem value="item-5">
+                        <AccordionTrigger className="text-lg font-semibold">
+                        SECCIÓN 5: POST-CONSULTA Y ASISTENTE DE IA
+                        </AccordionTrigger>
+                        <AccordionContent className="space-y-4 pt-2">
+                            <p className="text-sm text-muted-foreground">
+                                Tareas del Psicólogo y Herramientas de IA.
+                            </p>
+                            <FormField control={methods.control} name="registroHistoria" render={({ field }) => (<FormItem><FormLabel>Registro en Historia Clínica</FormLabel><FormControl><Textarea placeholder="Completar la documentación de forma objetiva y precisa." {...field}/></FormControl></FormItem>)} />
+                            
+                            <DiagnosisTool />
+
+                            <FormField control={methods.control} name="planificacionSesion" render={({ field }) => (<FormItem><FormLabel>Planificación de la Próxima Sesión</FormLabel><FormControl><Textarea placeholder="Preparar la primera sesión de intervención centrada en [Objetivo 1]." {...field}/></FormControl></FormItem>)} />
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+                <div className="flex justify-end">
+                    <Button type="submit">Guardar Consulta</Button>
+                </div>
             </div>
           </CardContent>
         </Card>

@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import {
   Card,
@@ -16,6 +15,28 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Sparkles, Bot } from 'lucide-react';
 import { suggestDiagnosis, type DiagnosisHypothesis } from '@/ai/flows/suggest-diagnosis';
 import { Skeleton } from '@/components/ui/skeleton';
+
+const fieldLabels: Record<string, string> = {
+  preparacionEntorno: 'Preparación del entorno',
+  revisionDocumentacion: 'Revisión de documentación previa',
+  motivoConsulta: 'Motivo de Consulta',
+  seguimientoMotivo: 'Seguimiento del Motivo de Consulta',
+  historiaPersonal: 'Historia Personal y Biográfica',
+  conducta: 'Análisis de Conducta',
+  cognicion: 'Análisis de Cognición',
+  emocion: 'Análisis de Emoción',
+  fisiologia: 'Análisis de Fisiología',
+  evaluacionRiesgo: 'Evaluación de Riesgo',
+  expectativas: 'Expectativas del Paciente',
+  recursos: 'Recursos y Puntos Fuertes del Paciente',
+  resumenFeedback: 'Resumen y Feedback',
+  impresionInicial: 'Impresión Clínica Inicial',
+  propuestaObjetivos: 'Propuesta de Objetivos',
+  acuerdoLogistico: 'Acuerdo Logístico',
+  registroHistoria: 'Registro Adicional en Historia Clínica',
+  planificacionSesion: 'Planificación Próxima Sesión',
+};
+
 
 function DiagnosisLoading() {
     return (
@@ -43,7 +64,6 @@ function DiagnosisLoading() {
 
 
 export function DiagnosisTool() {
-  const [notes, setNotes] = useState('');
   const [hypotheses, setHypotheses] = useState<DiagnosisHypothesis[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -51,9 +71,13 @@ export function DiagnosisTool() {
 
   const handleGenerateHypothesis = async () => {
     const formValues = getValues();
+    
     const consultationNotes = Object.entries(formValues)
-      .filter(([key, value]) => typeof value === 'string' && value.trim() !== '')
-      .map(([key, value]) => `${key}:\n${value}`)
+      .filter(([, value]) => typeof value === 'string' && value.trim() !== '')
+      .map(([key, value]) => {
+        const label = fieldLabels[key] || key;
+        return `## ${label}:\n${value}`;
+      })
       .join('\n\n---\n\n');
 
     if (!consultationNotes.trim()) {
@@ -61,7 +85,7 @@ export function DiagnosisTool() {
         variant: 'destructive',
         title: 'Notas insuficientes',
         description:
-          'Por favor, rellene las secciones de la consulta para generar una hipótesis.',
+          'Por favor, rellene las secciones de la consulta para generar una hipótesis. La IA necesita información para trabajar.',
       });
       return;
     }
@@ -74,7 +98,7 @@ export function DiagnosisTool() {
       if (result.hypotheses.length === 0) {
         toast({
           title: 'Análisis Completado',
-          description: 'La IA no encontró suficientes criterios para sugerir una hipótesis clara.',
+          description: 'La IA no encontró suficientes criterios para sugerir una hipótesis clara con la información proporcionada.',
         });
       }
     } catch (error) {
@@ -82,7 +106,7 @@ export function DiagnosisTool() {
       toast({
         variant: 'destructive',
         title: 'Error de IA',
-        description: 'No se pudo generar la hipótesis diagnóstica.',
+        description: 'No se pudo generar la hipótesis diagnóstica. Por favor, inténtelo de nuevo.',
       });
     } finally {
       setIsLoading(false);
@@ -90,15 +114,14 @@ export function DiagnosisTool() {
   };
 
   return (
-    <Card className="bg-slate-50 border-2 border-dashed">
+    <Card className="bg-slate-50/50 border-2 border-dashed">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
             <Sparkles className="text-primary"/>
             Asistente de Diagnóstico (DSM-5 / CIE-10)
         </CardTitle>
         <CardDescription>
-            Utilice la IA para generar posibles hipótesis diagnósticas basadas en
-            las notas de la consulta. Las notas de las secciones anteriores se usarán automáticamente.
+            Utilice la IA para generar posibles hipótesis diagnósticas. El asistente analizará automáticamente **todas las notas y campos que ha rellenado** en el formulario de consulta.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -114,7 +137,7 @@ export function DiagnosisTool() {
                     <Bot className="h-4 w-4" />
                     <AlertTitle>Hipótesis Generadas por IA</AlertTitle>
                     <AlertDescription>
-                        Recuerde: Estas son sugerencias y no reemplazan el juicio clínico profesional.
+                        Recuerde: Estas son sugerencias y no reemplazan el juicio clínico profesional. Verifique la información con su experiencia.
                     </AlertDescription>
                 </Alert>
                  {hypotheses.map((hyp, index) => (
