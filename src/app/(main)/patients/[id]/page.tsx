@@ -54,17 +54,17 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
       <div className="lg:col-span-2 grid auto-rows-max items-start gap-4 md:gap-8">
         <Tabs defaultValue="overview">
           <TabsList>
-            <TabsTrigger value="overview">Resumen</TabsTrigger>
+            <TabsTrigger value="overview">Resumen con IA</TabsTrigger>
             <TabsTrigger value="appointments">Citas</TabsTrigger>
-            <TabsTrigger value="notes">Notas</TabsTrigger>
+            <TabsTrigger value="notes">Notas de Consulta</TabsTrigger>
             <TabsTrigger value="files">Archivos</TabsTrigger>
           </TabsList>
           <TabsContent value="overview">
             <Card>
               <CardHeader>
-                <CardTitle>Resumen con IA</CardTitle>
+                <CardTitle>Resumen del Historial del Paciente</CardTitle>
                 <CardDescription>
-                  Genere un resumen conciso del historial médico del paciente usando IA.
+                  Genere y edite un resumen conciso del historial médico del paciente usando IA.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -76,6 +76,9 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
              <Card>
                 <CardHeader>
                     <CardTitle>Historial de Citas</CardTitle>
+                     <CardDescription>
+                        Un registro de todas las citas pasadas y futuras del paciente.
+                    </CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Table>
@@ -84,18 +87,27 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
                                 <TableHead>Fecha</TableHead>
                                 <TableHead>Tipo</TableHead>
                                 <TableHead>Estado</TableHead>
+                                <TableHead><span className="sr-only">Acciones</span></TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             <TableRow>
-                                <TableCell>{format(new Date(), 'PPP', { locale: es })}</TableCell>
+                                <TableCell className="font-medium">{format(new Date(), 'PPP', { locale: es })}</TableCell>
                                 <TableCell>Telemedicina</TableCell>
-                                <TableCell><Badge>Completada</Badge></TableCell>
+                                <TableCell><Badge variant="outline" className="text-green-600 border-green-200 bg-green-50">Completada</Badge></TableCell>
+                                <TableCell><Button variant="outline" size="sm">Ver Notas</Button></TableCell>
                             </TableRow>
                             <TableRow>
-                                <TableCell>{format(new Date('2023-10-15'), 'PPP', { locale: es })}</TableCell>
+                                <TableCell className="font-medium">{format(new Date('2023-10-15'), 'PPP', { locale: es })}</TableCell>
                                 <TableCell>Revisión de Rutina</TableCell>
-                                <TableCell><Badge>Completada</Badge></TableCell>
+                                <TableCell><Badge variant="outline" className="text-green-600 border-green-200 bg-green-50">Completada</Badge></TableCell>
+                                <TableCell><Button variant="outline" size="sm">Ver Notas</Button></TableCell>
+                            </TableRow>
+                             <TableRow>
+                                <TableCell className="font-medium">{format(new Date('2023-09-01'), 'PPP', { locale: es })}</TableCell>
+                                <TableCell>Consulta Inicial</TableCell>
+                                <TableCell><Badge variant="outline" className="text-red-600 border-red-200 bg-red-50">Cancelada</Badge></TableCell>
+                                 <TableCell></TableCell>
                             </TableRow>
                         </TableBody>
                     </Table>
@@ -105,39 +117,43 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
         </Tabs>
       </div>
       <div>
-        <Card>
-          <CardHeader className="flex flex-row items-center gap-4">
-            <Avatar className="h-16 w-16">
+        <Card className="overflow-hidden">
+          <CardHeader className="flex flex-row items-start bg-muted/50 p-4">
+            <Avatar className="h-20 w-20 border">
               <AvatarImage src={patient.avatar} alt={patient.name} data-ai-hint="person portrait" />
               <AvatarFallback>{patient.name.charAt(0)}</AvatarFallback>
             </Avatar>
-            <div>
-              <CardTitle className="font-headline text-2xl">{patient.name}</CardTitle>
-              <CardDescription>
+            <div className="ml-4">
+              <CardTitle className="font-bold text-xl mb-1">{patient.name}</CardTitle>
+              <CardDescription className="text-sm">
                 {patient.age} años, {patient.gender === 'Female' ? 'Femenino' : 'Masculino'}
+              </CardDescription>
+               <CardDescription className="text-sm">
+                ID Paciente: {patient.id.substring(0, 8)}
               </CardDescription>
             </div>
           </CardHeader>
-          <CardContent className="grid gap-4">
-            <div className="flex items-center gap-2">
+          <CardContent className="p-4 grid gap-3">
+             <div className="flex items-center gap-3 text-sm">
               <Mail className="h-4 w-4 text-muted-foreground" />
-              <span className="text-sm">{patient.email}</span>
+              <span className="text-muted-foreground">{patient.email}</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3 text-sm">
               <Phone className="h-4 w-4 text-muted-foreground" />
-              <span className="text-sm">{patient.phone}</span>
+              <span className="text-muted-foreground">{patient.phone}</span>
             </div>
-             <div className="flex items-center gap-2">
-              <Home className="h-4 w-4 text-muted-foreground" />
-              <span className="text-sm">{patient.address}</span>
+             <div className="flex items-start gap-3 text-sm">
+              <Home className="h-4 w-4 text-muted-foreground mt-0.5" />
+              <span className="text-muted-foreground">{patient.address}</span>
             </div>
           </CardContent>
         </Card>
          <Card className="mt-4">
             <CardHeader>
                 <CardTitle>Próxima Cita</CardTitle>
+                 <CardDescription>Detalles de la siguiente sesión programada.</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-4">
                 <div className="flex items-center gap-4">
                     <CalendarIcon className="h-8 w-8 text-muted-foreground" />
                     <div>
@@ -145,7 +161,10 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
                         <p className="text-sm text-muted-foreground">10:00 AM - Telemedicina</p>
                     </div>
                 </div>
-                 <Button className="mt-4 w-full">Unirse a Videollamada</Button>
+                 <div className="flex gap-2">
+                    <Button className="w-full">Unirse a Videollamada</Button>
+                    <Button variant="outline" className="w-full">Reprogramar</Button>
+                 </div>
             </CardContent>
          </Card>
       </div>
