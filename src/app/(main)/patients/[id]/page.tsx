@@ -22,7 +22,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { CalendarIcon, Mail, Phone, Home } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -35,9 +35,11 @@ import PatientDetailLoading from './loading';
 import Link from 'next/link';
 import { PsychologicalReportTool } from './psychological-report-tool';
 
-export default function PatientDetailPage({ params }: { params: { id: string } }) {
+export default function PatientDetailPage() {
+  const params = useParams();
+  const patientId = params.id as string;
 
-  const patientRef = doc(db, 'patients', params.id).withConverter(patientConverter);
+  const patientRef = doc(db, 'patients', patientId).withConverter(patientConverter);
   const [patientSnapshot, loading, error] = useDocument(patientRef);
   const patient = patientSnapshot?.data();
 
@@ -208,3 +210,4 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
       </div>
     </div>
   );
+}
