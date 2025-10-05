@@ -22,17 +22,30 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { patients } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import { CalendarIcon, User, Mail, Phone, Home } from 'lucide-react';
+import { CalendarIcon, Mail, Phone, Home } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { SummarizeHistory } from './summarize-history';
+import { useDocument } from 'react-firebase-hooks/firestore';
+import { doc } from 'firebase/firestore';
+import { db } from '@/firebase';
+import { patientConverter } from '@/lib/data';
+import PatientDetailLoading from './loading';
 
 export default function PatientDetailPage({ params }: { params: { id: string } }) {
-  const patient = patients.find((p) => p.id === params.id);
 
-  if (!patient) {
+  const patientRef = doc(db, 'patients', params.id).withConverter(patientConverter);
+  const [patientSnapshot, loading, error] = useDocument(patientRef);
+  const patient = patientSnapshot?.data();
+
+  if (loading) {
+    return <PatientDetailLoading />;
+  }
+
+  if (error || !patient) {
+    // Eventually, we can show a better error message.
+    console.error(error);
     notFound();
   }
 

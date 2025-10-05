@@ -1,6 +1,5 @@
-import { addDays, subDays, subHours, subMinutes } from 'date-fns';
-import { PlaceHolderImages } from './placeholder-images';
 import { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
+import { PlaceHolderImages } from './placeholder-images';
 
 const findImage = (id: string) => PlaceHolderImages.find((img) => img.id === id)?.imageUrl || '';
 
@@ -19,7 +18,7 @@ export interface Patient {
 }
 
 export const patientConverter = {
-  toFirestore: (patient: Patient): DocumentData => {
+  toFirestore: (patient: Omit<Patient, 'id'>): DocumentData => {
     return {
       name: patient.name,
       email: patient.email,

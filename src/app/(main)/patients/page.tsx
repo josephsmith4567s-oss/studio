@@ -1,8 +1,12 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { collection, query, where } from 'firebase/firestore';
+import { useMemo } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -29,9 +33,34 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { patients } from '@/lib/data';
+import { useAuth, db } from '@/firebase';
+import { useCollection } from 'react-firebase-hooks/firestore';
+import { patientConverter } from '@/lib/data';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { AddPatientForm } from './add-patient-form';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function PatientsPage() {
+  const { user } = useAuth();
+
+  const patientsQuery = useMemo(() => {
+    if (!user) return undefined;
+    return query(
+      collection(db, 'patients').withConverter(patientConverter),
+      where('psychologistId', '==', user.uid)
+    );
+  }, [user]);
+
+  const [patientsSnapshot, loading, error] = useCollection(patientsQuery);
+  const patients = patientsSnapshot?.docs.map((doc) => doc.data());
+
   return (
     <Card>
       <CardHeader>
@@ -42,10 +71,23 @@ export default function PatientsPage() {
               Administre sus pacientes y vea sus registros de salud.
             </CardDescription>
           </div>
-          <Button size="sm" className="gap-1">
-            <PlusCircle className="h-4 w-4" />
-            Añadir Paciente
-          </Button>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button size="sm" className="gap-1">
+                <PlusCircle className="h-4 w-4" />
+                Añadir Paciente
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Añadir Nuevo Paciente</DialogTitle>
+                <DialogDescription>
+                  Complete el formulario para registrar un nuevo paciente.
+                </DialogDescription>
+              </DialogHeader>
+              <AddPatientForm />
+            </DialogContent>
+          </Dialog>
         </div>
       </CardHeader>
       <CardContent>
@@ -57,14 +99,38 @@ export default function PatientsPage() {
               </TableHead>
               <TableHead>Nombre</TableHead>
               <TableHead>Email</TableHead>
-              <TableHead className="hidden md:table-cell">Última Visita</TableHead>
+              <TableHead className="hidden md:table-cell">
+                Última Visita
+              </TableHead>
               <TableHead>
                 <span className="sr-only">Acciones</span>
               </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {patients.length > 0 ? (
+            {loading && (
+              <>
+                <TableRow>
+                  <TableCell className="hidden sm:table-cell">
+                    <Skeleton className="aspect-square rounded-full h-16 w-16" />
+                  </TableCell>
+                  <TableCell><Skeleton className="h-5 w-28" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-32" /></TableCell>
+                  <TableCell className="hidden md:table-cell"><Skeleton className="h-5 w-24" /></TableCell>
+                  <TableCell><Skeleton className="h-8 w-8" /></TableCell>
+                </TableRow>
+                 <TableRow>
+                  <TableCell className="hidden sm:table-cell">
+                    <Skeleton className="aspect-square rounded-full h-16 w-16" />
+                  </TableCell>
+                  <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-40" /></TableCell>
+                  <TableCell className="hidden md:table-cell"><Skeleton className="h-5 w-20" /></TableCell>
+                  <TableCell><Skeleton className="h-8 w-8" /></TableCell>
+                </TableRow>
+              </>
+            )}
+            {!loading && patients && patients.length > 0 ? (
               patients.map((patient) => (
                 <TableRow key={patient.id}>
                   <TableCell className="hidden sm:table-cell">
@@ -80,12 +146,18 @@ export default function PatientsPage() {
                   <TableCell className="font-medium">{patient.name}</TableCell>
                   <TableCell>{patient.email}</TableCell>
                   <TableCell className="hidden md:table-cell">
-                    {format(patient.lastVisit, 'd MMMM, yyyy', { locale: es })}
+                    {format(patient.lastVisit, 'd MMMM, yyyy', {
+                      locale: es,
+                    })}
                   </TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button aria-haspopup="true" size="icon" variant="ghost">
+                        <Button
+                          aria-haspopup="true"
+                          size="icon"
+                          variant="ghost"
+                        >
                           <MoreHorizontal className="h-4 w-4" />
                           <span className="sr-only">Abrir menú</span>
                         </Button>
@@ -93,7 +165,9 @@ export default function PatientsPage() {
                       <DropdownMenuContent align="end">
                         <DropdownMenuLabel>Acciones</DropdownMenuLabel>
                         <DropdownMenuItem asChild>
-                          <Link href={`/patients/${patient.id}`}>Ver Detalles</Link>
+                          <Link href={`/patients/${patient.id}`}>
+                            Ver Detalles
+                          </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem>Editar</DropdownMenuItem>
                         <DropdownMenuItem>Eliminar</DropdownMenuItem>
@@ -103,20 +177,32 @@ export default function PatientsPage() {
                 </TableRow>
               ))
             ) : (
-              <TableRow>
-                <TableCell colSpan={5} className="h-24 text-center">
-                  No hay pacientes aún.
-                </TableCell>
-              </TableRow>
+              !loading && (
+                <TableRow>
+                  <TableCell colSpan={5} className="h-24 text-center">
+                    No hay pacientes aún.
+                  </TableCell>
+                </TableRow>
+              )
+            )}
+             {error && (
+                <TableRow>
+                    <TableCell colSpan={5} className="h-24 text-center text-red-500">
+                        Error al cargar los pacientes: {error.message}
+                    </TableCell>
+                </TableRow>
             )}
           </TableBody>
         </Table>
       </CardContent>
-      <CardFooter>
-        <div className="text-xs text-muted-foreground">
-          Mostrando <strong>{patients.length}</strong> de <strong>{patients.length}</strong> pacientes
-        </div>
-      </CardFooter>
+      {!loading && (
+        <CardFooter>
+          <div className="text-xs text-muted-foreground">
+            Mostrando <strong>{patients?.length || 0}</strong> de{' '}
+            <strong>{patients?.length || 0}</strong> pacientes
+          </div>
+        </CardFooter>
+      )}
     </Card>
   );
 }
