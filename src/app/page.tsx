@@ -98,7 +98,7 @@ export default function LoginPage() {
                   href="#"
                   className="ml-auto inline-block text-sm text-primary/80 hover:text-primary hover:underline"
                 >
-                  ¿Olvidaste tu contraseña?
+                 
                 </Link>
               </div>
               <Input
