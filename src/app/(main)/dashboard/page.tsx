@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import {
   Users,
@@ -48,6 +48,12 @@ export default function DashboardPage() {
   const [patientsSnapshot, loading, error] = useCollection(patientsQuery);
   const [recentPatientsSnapshot, recentLoading, recentError] = useCollection(recentPatientsQuery);
   
+  useEffect(() => {
+    if (recentError) {
+      console.error("FIREBASE ERROR:", recentError);
+    }
+  }, [recentError]);
+
   const totalPatients = patientsSnapshot?.size || 0;
   const recentPatients = recentPatientsSnapshot?.docs.map(doc => doc.data());
 
@@ -158,7 +164,7 @@ export default function DashboardPage() {
             )}
              {recentError && (
                 <div className="text-center text-red-500 py-8">
-                    Error al cargar pacientes recientes.
+                    Error al cargar pacientes recientes. Revisa la consola para crear el índice de Firestore.
                 </div>
             )}
           </div>
