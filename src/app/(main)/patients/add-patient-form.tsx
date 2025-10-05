@@ -22,10 +22,10 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { addDoc, collection } from 'firebase/firestore';
+import { addDoc, collection, doc, setDoc } from 'firebase/firestore';
 import { db, useAuth } from '@/firebase';
-import { patientConverter } from '@/lib/data';
-import { useState } from 'react';
+import { patientConverter, type Patient } from '@/lib/data';
+import { useEffect, useState } from 'react';
 
 const formSchema = z.object({
   name: z.string().min(2, 'El nombre debe tener al menos 2 caracteres.'),
@@ -39,9 +39,10 @@ const formSchema = z.object({
 
 interface AddPatientFormProps {
   onSuccess?: () => void;
+  patient?: Patient | null;
 }
 
-export function AddPatientForm({ onSuccess }: AddPatientFormProps) {
+export function AddPatientForm({ onSuccess, patient }: AddPatientFormProps) {
   const { toast } = useToast();
   const { user } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -59,12 +60,28 @@ export function AddPatientForm({ onSuccess }: AddPatientFormProps) {
     },
   });
 
+  useEffect(() => {
+    if (patient) {
+      form.reset(patient);
+    } else {
+        form.reset({
+            name: '',
+            email: '',
+            phone: '',
+            address: '',
+            age: undefined,
+            gender: 'Male',
+            medicalHistory: '',
+        });
+    }
+  }, [patient, form]);
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     if (!user) {
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: 'Debes iniciar sesión para añadir un paciente.',
+        description: 'Debes iniciar sesión para gestionar pacientes.',
       });
       return;
     }
@@ -72,26 +89,37 @@ export function AddPatientForm({ onSuccess }: AddPatientFormProps) {
     setIsSubmitting(true);
 
     try {
-      const patientsCollection = collection(db, 'patients').withConverter(patientConverter);
-      await addDoc(patientsCollection, {
-        ...values,
-        psychologistId: user.uid,
-        lastVisit: new Date(), // Set current date as last visit for new patient
-        avatar: `https://picsum.photos/seed/${Math.random()}/200`,
-      });
-
-      toast({
-        title: 'Paciente Añadido',
-        description: `${values.name} ha sido registrado exitosamente.`,
-      });
+      if (patient) {
+        // Update existing patient
+        const patientRef = doc(db, 'patients', patient.id).withConverter(patientConverter);
+        await setDoc(patientRef, { ...patient, ...values }, { merge: true });
+        toast({
+          title: 'Paciente Actualizado',
+          description: `${values.name} ha sido actualizado exitosamente.`,
+        });
+      } else {
+        // Add new patient
+        const patientsCollection = collection(db, 'patients').withConverter(patientConverter);
+        await addDoc(patientsCollection, {
+          ...values,
+          psychologistId: user.uid,
+          lastVisit: new Date(),
+          avatar: `https://picsum.photos/seed/${Math.random()}/200`,
+        });
+        toast({
+          title: 'Paciente Añadido',
+          description: `${values.name} ha sido registrado exitosamente.`,
+        });
+      }
+      
       form.reset();
       onSuccess?.();
     } catch (error) {
-      console.error('Error adding patient: ', error);
+      console.error('Error saving patient: ', error);
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: 'No se pudo añadir el paciente. Por favor, inténtelo de nuevo.',
+        description: 'No se pudo guardar el paciente. Por favor, inténtelo de nuevo.',
       });
     } finally {
         setIsSubmitting(false);
@@ -177,7 +205,7 @@ export function AddPatientForm({ onSuccess }: AddPatientFormProps) {
                 <FormLabel>Género</FormLabel>
                 <Select
                   onValueChange={field.onChange}
-                  defaultValue={field.value}
+                  value={field.value}
                 >
                   <FormControl>
                     <SelectTrigger>
@@ -211,7 +239,7 @@ export function AddPatientForm({ onSuccess }: AddPatientFormProps) {
           )}
         />
         <Button type="submit" className="w-full" disabled={isSubmitting}>
-          {isSubmitting ? 'Guardando...' : 'Guardar Paciente'}
+          {isSubmitting ? 'Guardando...' : (patient ? 'Guardar Cambios' : 'Guardar Paciente')}
         </Button>
       </form>
     </Form>

@@ -31,6 +31,7 @@ import { UserNav } from '@/components/user-nav';
 import { Logo } from '@/components/logo';
 import { useAuth } from '@/firebase';
 import { useEffect } from 'react';
+import { useSearch } from '@/hooks/use-search';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Panel' },
@@ -44,6 +45,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
   const { user, loading } = useAuth();
   const router = useRouter();
+  const { searchTerm, setSearchTerm } = useSearch();
 
   useEffect(() => {
     if (!loading && !user) {
@@ -106,6 +108,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
           <SidebarTrigger className="md:hidden" />
           <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
+            {pathname.startsWith('/patients') && (
             <form className="ml-auto flex-1 sm:flex-initial">
               <div className="relative">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -113,14 +116,19 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
                   type="search"
                   placeholder="Buscar pacientes..."
                   className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
                 />
               </div>
             </form>
-            <Button variant="ghost" size="icon" className="rounded-full">
-              <Bell className="h-5 w-5" />
-              <span className="sr-only">Alternar notificaciones</span>
-            </Button>
-            <UserNav />
+            )}
+            <div className="ml-auto flex items-center gap-2">
+              <Button variant="ghost" size="icon" className="rounded-full">
+                <Bell className="h-5 w-5" />
+                <span className="sr-only">Alternar notificaciones</span>
+              </Button>
+              <UserNav />
+            </div>
           </div>
         </header>
         <main className="flex-1 p-4 md:p-6">{children}</main>
