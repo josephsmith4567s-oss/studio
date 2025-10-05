@@ -10,6 +10,7 @@ import {
   Search,
   Settings,
   Users,
+  ClipboardEdit,
 } from 'lucide-react';
 
 import {
@@ -34,6 +35,7 @@ const navItems = [
   { href: '/patients', icon: Users, label: 'Pacientes' },
   { href: '/schedule', icon: Calendar, label: 'Agenda' },
   { href: '/messages', icon: MessageSquare, label: 'Mensajes' },
+  { href: '/consultation', icon: ClipboardEdit, label: 'Entrevistas' },
 ];
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
