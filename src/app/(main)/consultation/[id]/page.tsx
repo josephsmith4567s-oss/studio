@@ -40,7 +40,7 @@ export default function InterviewPage() {
               <AvatarFallback>{patient.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <div>
-                <CardTitle>Protocolo de Entrevista para: {patient.name}</CardTitle>
+                <CardTitle>Protocolo de Consulta para: {patient.name}</CardTitle>
                 <CardDescription>
                 Protocolo detallado y estandarizado para adultos, basado en las
                 mejores prácticas y estándares éticos.
@@ -56,7 +56,7 @@ export default function InterviewPage() {
             </AccordionTrigger>
             <AccordionContent className="space-y-4 pt-2">
               <div className="space-y-2">
-                <h3 className="font-medium">Tareas Previas a la Entrevista</h3>
+                <h3 className="font-medium">Tareas Previas a la Consulta</h3>
                 <div className="pl-4 space-y-2">
                   <div className="space-y-1">
                     <Label>Preparación del entorno físico o digital:</Label>
@@ -120,13 +120,13 @@ export default function InterviewPage() {
                 <Checkbox id="inicio-consentimiento" />
                 <Label htmlFor="inicio-consentimiento">
                   Obtener Consentimiento Informado Verbal: &quot;Antes de comenzar,
-                  ¿le parece bien si procedemos con la entrevista entendiendo
+                  ¿le parece bien si procedemos con la consulta entendiendo
                   estos puntos?&quot;
                 </Label>
               </div>
               <Textarea
                 readOnly
-                value="Establecimiento de Agenda: 'Hoy vamos a dedicar este tiempo a conocerle y entender qué le trae a consulta. La entrevista durará aproximadamente [50-60] minutos.'"
+                value="Establecimiento de Agenda: 'Hoy vamos a dedicar este tiempo a conocerle y entender qué le trae a consulta. La consulta durará aproximadamente [50-60] minutos.'"
               />
             </AccordionContent>
           </AccordionItem>
@@ -208,7 +208,7 @@ export default function InterviewPage() {
 
           <AccordionItem value="item-5">
             <AccordionTrigger className="text-lg font-semibold">
-              SECCIÓN 5: POST-ENTREVISTA
+              SECCIÓN 5: POST-CONSULTA
             </AccordionTrigger>
             <AccordionContent className="space-y-4 pt-2">
                 <p className="text-sm text-muted-foreground">
@@ -230,7 +230,7 @@ export default function InterviewPage() {
           </AccordionItem>
         </Accordion>
         <div className="flex justify-end mt-6">
-            <Button>Guardar Entrevista</Button>
+            <Button>Guardar Consulta</Button>
         </div>
       </CardContent>
     </Card>

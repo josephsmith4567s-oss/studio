@@ -35,7 +35,7 @@ const navItems = [
   { href: '/patients', icon: Users, label: 'Pacientes' },
   { href: '/schedule', icon: Calendar, label: 'Agenda' },
   { href: '/messages', icon: MessageSquare, label: 'Mensajes' },
-  { href: '/consultation', icon: ClipboardEdit, label: 'Entrevistas' },
+  { href: '/consultation', icon: ClipboardEdit, label: 'Consultas' },
 ];
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {

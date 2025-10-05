@@ -29,9 +29,9 @@ export default function ConsultationPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Seleccionar Paciente</CardTitle>
+        <CardTitle>Iniciar Consulta Psicológica</CardTitle>
         <CardDescription>
-          Elija un paciente para iniciar una nueva entrevista psicológica.
+          Elija un paciente para iniciar una nueva consulta psicológica.
         </CardDescription>
       </CardHeader>
       <CardContent>
