@@ -6,7 +6,7 @@ import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { collection, query, where } from 'firebase/firestore';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -49,6 +49,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function PatientsPage() {
   const { user } = useAuth();
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   const patientsQuery = useMemo(() => {
     if (!user) return undefined;
@@ -71,7 +72,7 @@ export default function PatientsPage() {
               Administre sus pacientes y vea sus registros de salud.
             </CardDescription>
           </div>
-          <Dialog>
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
               <Button size="sm" className="gap-1">
                 <PlusCircle className="h-4 w-4" />
@@ -85,7 +86,7 @@ export default function PatientsPage() {
                   Complete el formulario para registrar un nuevo paciente.
                 </DialogDescription>
               </DialogHeader>
-              <AddPatientForm />
+              <AddPatientForm onSuccess={() => setDialogOpen(false)} />
             </DialogContent>
           </Dialog>
         </div>

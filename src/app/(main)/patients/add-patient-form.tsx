@@ -37,7 +37,11 @@ const formSchema = z.object({
   medicalHistory: z.string().min(10, 'El historial debe tener al menos 10 caracteres.'),
 });
 
-export function AddPatientForm() {
+interface AddPatientFormProps {
+  onSuccess?: () => void;
+}
+
+export function AddPatientForm({ onSuccess }: AddPatientFormProps) {
   const { toast } = useToast();
   const { user } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -81,7 +85,7 @@ export function AddPatientForm() {
         description: `${values.name} ha sido registrado exitosamente.`,
       });
       form.reset();
-      // Here you might want to close the dialog, which requires passing down a function prop
+      onSuccess?.();
     } catch (error) {
       console.error('Error adding patient: ', error);
       toast({
