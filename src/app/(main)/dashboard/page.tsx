@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import {
   Activity,
   ArrowUpRight,
@@ -83,6 +84,12 @@ const appointments = [
 
 
 export default function DashboardPage() {
+  const [currentDate, setCurrentDate] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setCurrentDate(new Date());
+  }, []);
+
   return (
     <div className="flex flex-col gap-4 md:gap-8">
       <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
@@ -143,7 +150,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader>
             <CardTitle>Today's Appointments</CardTitle>
-            <CardDescription>{format(new Date(), "EEEE, MMMM do")}</CardDescription>
+            <CardDescription>{currentDate ? format(currentDate, "EEEE, MMMM do") : 'Loading...'}</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
