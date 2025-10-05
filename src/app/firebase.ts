@@ -4,14 +4,15 @@ import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getAuth, Auth } from 'firebase/auth';
 import { getFirestore, Firestore } from 'firebase/firestore';
 
-// TODO: Replace with your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
-  authDomain: "your-project-id.firebaseapp.com",
-  projectId: "your-project-id",
-  storageBucket: "your-project-id.appspot.com",
-  messagingSenderId: "123456789012",
-  appId: "1:123456789012:web:1234567890abcdef"
+  apiKey: "AIzaSyCZiKkcsgefK_oG0GEJsmslO6TqvW4qFmg",
+  authDomain: "integrumpsi-v4.firebaseapp.com",
+  projectId: "integrumpsi-v4",
+  storageBucket: "integrumpsi-v4.appspot.com",
+  messagingSenderId: "350088637337",
+  appId: "1:350088637337:web:dd436cd38e1c045d9a4108",
+  measurementId: "G-GG44ZF4LMY"
 };
 
 // Initialize Firebase
