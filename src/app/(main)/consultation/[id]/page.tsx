@@ -29,6 +29,7 @@ import { FormField, FormItem, FormControl, FormLabel, FormDescription } from '@/
 import { DiagnosisTool } from './diagnosis-tool';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { InformedConsentTool } from './informed-consent-tool';
+import { PsicogramaTool } from './psicograma-tool';
 
 function ConsultationLoading() {
   return (
@@ -75,6 +76,7 @@ export default function InterviewPage() {
       analisisSemiotico: '',
       propositos: '',
       consentimientoInformadoTexto: '',
+      planTratamiento: '',
     }
   });
 
@@ -116,7 +118,7 @@ export default function InterviewPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <Accordion type="multiple" className="w-full" defaultValue={['item-1', 'item-2', 'item-3']}>
+            <Accordion type="multiple" className="w-full" defaultValue={['item-1', 'item-4', 'item-9', 'item-11']} >
               
               <AccordionItem value="item-1">
                 <AccordionTrigger className="text-lg font-semibold">
@@ -196,7 +198,7 @@ export default function InterviewPage() {
                   2. Psicograma
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormField control={methods.control} name="psicograma" render={({ field }) => (<FormItem><FormLabel>Tabla con información de las personas con las que vive el paciente.</FormLabel><FormDescription>Registre: Nombre, Parentesco, Edad, Ocupación, Escolaridad, Carácter, Sentimiento y Relación.</FormDescription><FormControl><Textarea placeholder="Ejemplo: Ana García | Madre | 52 | Ama de casa | Preparatoria | Ansiosa | Preocupación | Distante" {...field}/></FormControl></FormItem>)} />
+                    <PsicogramaTool />
                 </AccordionContent>
               </AccordionItem>
 
@@ -260,10 +262,9 @@ export default function InterviewPage() {
 
                <AccordionItem value="item-9">
                 <AccordionTrigger className="text-lg font-semibold">
-                  9. Asistente de Diagnóstico (DSM-5 / CIE-10) y Análisis Semiótico
+                  9. Asistente de Diagnóstico y Análisis Semiótico
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <FormDescription>Utilice el asistente de IA para generar hipótesis basadas en TODA la información recopilada en el formulario.</FormDescription>
                     <DiagnosisTool />
                     <FormField control={methods.control} name="analisisSemiotico" render={({ field }) => (<FormItem><FormLabel>Análisis Semiótico (Observación Conductual)</FormLabel><FormDescription>Aspecto, arreglo personal, comportamiento, emociones, lenguaje, postura, empatía.</FormDescription><FormControl><Textarea placeholder="Registre sus observaciones..." {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
