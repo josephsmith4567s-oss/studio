@@ -39,7 +39,7 @@ export default function LoginPage() {
                 type="email"
                 placeholder="m@example.com"
                 required
-                defaultValue="doctor@medifire.com"
+                defaultValue="superadmin@integrumpsi.com"
               />
             </div>
             <div className="grid gap-2">

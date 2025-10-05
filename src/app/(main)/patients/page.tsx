@@ -64,49 +64,57 @@ export default function PatientsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {patients.map((patient) => (
-              <TableRow key={patient.id}>
-                <TableCell className="hidden sm:table-cell">
-                  <Image
-                    alt="Avatar del paciente"
-                    className="aspect-square rounded-full object-cover"
-                    height="64"
-                    src={patient.avatar}
-                    width="64"
-                    data-ai-hint="person portrait"
-                  />
-                </TableCell>
-                <TableCell className="font-medium">{patient.name}</TableCell>
-                <TableCell>{patient.email}</TableCell>
-                <TableCell className="hidden md:table-cell">
-                  {format(patient.lastVisit, 'd MMMM, yyyy', { locale: es })}
-                </TableCell>
-                <TableCell>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button aria-haspopup="true" size="icon" variant="ghost">
-                        <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">Abrir menú</span>
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                      <DropdownMenuItem asChild>
-                        <Link href={`/patients/${patient.id}`}>Ver Detalles</Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem>Editar</DropdownMenuItem>
-                      <DropdownMenuItem>Eliminar</DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+            {patients.length > 0 ? (
+              patients.map((patient) => (
+                <TableRow key={patient.id}>
+                  <TableCell className="hidden sm:table-cell">
+                    <Image
+                      alt="Avatar del paciente"
+                      className="aspect-square rounded-full object-cover"
+                      height="64"
+                      src={patient.avatar}
+                      width="64"
+                      data-ai-hint="person portrait"
+                    />
+                  </TableCell>
+                  <TableCell className="font-medium">{patient.name}</TableCell>
+                  <TableCell>{patient.email}</TableCell>
+                  <TableCell className="hidden md:table-cell">
+                    {format(patient.lastVisit, 'd MMMM, yyyy', { locale: es })}
+                  </TableCell>
+                  <TableCell>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button aria-haspopup="true" size="icon" variant="ghost">
+                          <MoreHorizontal className="h-4 w-4" />
+                          <span className="sr-only">Abrir menú</span>
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                        <DropdownMenuItem asChild>
+                          <Link href={`/patients/${patient.id}`}>Ver Detalles</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>Editar</DropdownMenuItem>
+                        <DropdownMenuItem>Eliminar</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={5} className="h-24 text-center">
+                  No hay pacientes aún.
                 </TableCell>
               </TableRow>
-            ))}
+            )}
           </TableBody>
         </Table>
       </CardContent>
       <CardFooter>
         <div className="text-xs text-muted-foreground">
-          Mostrando <strong>1-5</strong> de <strong>{patients.length}</strong> pacientes
+          Mostrando <strong>{patients.length}</strong> de <strong>{patients.length}</strong> pacientes
         </div>
       </CardFooter>
     </Card>

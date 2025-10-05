@@ -8,8 +8,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Sparkles } from 'lucide-react';
 
-export function SummarizeHistory({ history }: { history: string }) {
-  const [medicalHistory, setMedicalHistory] = useState(history);
+export function SummarizeHistory({ history }: { history: string | undefined }) {
+  const [medicalHistory, setMedicalHistory] = useState(history || '');
   const [summary, setSummary] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();

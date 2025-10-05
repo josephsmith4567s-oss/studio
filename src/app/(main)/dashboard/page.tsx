@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import {
-  ArrowUpRight,
   CalendarCheck,
   CreditCard,
   DollarSign,
@@ -40,15 +39,7 @@ import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { appointments } from '@/lib/data';
 
-const chartData = [
-  { day: 'Lun', appointments: 5 },
-  { day: 'Mar', appointments: 8 },
-  { day: 'Mié', appointments: 6 },
-  { day: 'Jue', appointments: 10 },
-  { day: 'Vie', appointments: 7 },
-  { day: 'Sáb', appointments: 3 },
-  { day: 'Dom', appointments: 1 },
-];
+const chartData: any[] = [];
 
 const chartConfig = {
   appointments: {
@@ -75,9 +66,9 @@ export default function DashboardPage() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$4,231.89</div>
+            <div className="text-2xl font-bold">$0.00</div>
             <p className="text-xs text-muted-foreground">
-              +20.1% desde el mes pasado
+              +0.0% desde el mes pasado
             </p>
           </CardContent>
         </Card>
@@ -87,9 +78,9 @@ export default function DashboardPage() {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+235</div>
+            <div className="text-2xl font-bold">0</div>
             <p className="text-xs text-muted-foreground">
-              +10 desde la semana pasada
+              +0 desde la semana pasada
             </p>
           </CardContent>
         </Card>
@@ -101,9 +92,9 @@ export default function DashboardPage() {
             <CalendarCheck className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">12</div>
+            <div className="text-2xl font-bold">0</div>
             <p className="text-xs text-muted-foreground">
-              3 restantes
+              0 restantes
             </p>
           </CardContent>
         </Card>
@@ -113,9 +104,9 @@ export default function DashboardPage() {
             <CreditCard className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">5</div>
+            <div className="text-2xl font-bold">0</div>
             <p className="text-xs text-muted-foreground">
-              2 vencidas
+              0 vencidas
             </p>
           </CardContent>
         </Card>
@@ -136,7 +127,7 @@ export default function DashboardPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {appointments.slice(0,3).map((appointment) => (
+                {appointments.length > 0 ? appointments.slice(0,3).map((appointment) => (
                   <TableRow key={appointment.id}>
                     <TableCell>
                       <div className="flex items-center gap-3">
@@ -154,7 +145,11 @@ export default function DashboardPage() {
                     </TableCell>
                     <TableCell className="text-right">{format(appointment.startTime, 'p')}</TableCell>
                   </TableRow>
-                ))}
+                )) : (
+                  <TableRow>
+                    <TableCell colSpan={3} className="text-center">No hay citas para hoy.</TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </CardContent>
