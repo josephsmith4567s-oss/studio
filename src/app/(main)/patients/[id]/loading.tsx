@@ -11,6 +11,7 @@ export default function PatientDetailLoading() {
       <div className="lg:col-span-2 grid auto-rows-max items-start gap-4 md:gap-8">
         <div className="flex items-center gap-2">
           <Skeleton className="h-10 w-28" />
+          <Skeleton className="h-10 w-28" />
           <Skeleton className="h-10 w-24" />
           <Skeleton className="h-10 w-32" />
         </div>

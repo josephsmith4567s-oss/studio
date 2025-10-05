@@ -33,6 +33,7 @@ import { db } from '@/firebase';
 import { patientConverter, appointments } from '@/lib/data';
 import PatientDetailLoading from './loading';
 import Link from 'next/link';
+import { PsychologicalReportTool } from './psychological-report-tool';
 
 export default function PatientDetailPage({ params }: { params: { id: string } }) {
 
@@ -62,6 +63,7 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
         <Tabs defaultValue="overview">
           <TabsList>
             <TabsTrigger value="overview">Resumen con IA</TabsTrigger>
+            <TabsTrigger value="reports">Informes</TabsTrigger>
             <TabsTrigger value="appointments">Citas</TabsTrigger>
             <TabsTrigger value="notes">Notas de Consulta</TabsTrigger>
             <TabsTrigger value="files">Archivos</TabsTrigger>
@@ -76,6 +78,19 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
               </CardHeader>
               <CardContent>
                 <SummarizeHistory history={patient.medicalHistory} />
+              </CardContent>
+            </Card>
+          </TabsContent>
+           <TabsContent value="reports">
+            <Card>
+              <CardHeader>
+                <CardTitle>Generador de Informes Psicológicos</CardTitle>
+                <CardDescription>
+                    Cree informes profesionales basados en la información del paciente.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <PsychologicalReportTool patient={patient} />
               </CardContent>
             </Card>
           </TabsContent>
@@ -193,4 +208,3 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
       </div>
     </div>
   );
-}
