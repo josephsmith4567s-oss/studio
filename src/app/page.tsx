@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Apple } from 'lucide-react';
 import React, { useState } from 'react';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 
@@ -112,37 +111,6 @@ export default function LoginPage() {
               {loading ? 'Iniciando Sesión...' : 'Iniciar Sesión'}
             </Button>
           </form>
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-background px-2 text-muted-foreground">
-                O continuar con
-              </span>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <Button variant="outline">
-              <svg role="img" viewBox="0 0 24 24" className="mr-2 h-4 w-4">
-                <path
-                  fill="currentColor"
-                  d="M12.48 10.92v3.28h7.84c-.24 1.84-.85 3.18-1.73 4.1-1.02 1.02-2.62 3.08-4.75 3.08-3.83 0-6.97-3.14-6.97-7.02s3.14-7.02 6.97-7.02c2.2 0 3.58.86 4.43 1.69l2.5-2.5C18.16 3.79 15.48 2.5 12.48 2.5c-5.48 0-9.92 4.44-9.92 9.92s4.44 9.92 9.92 9.92c5.8 0 9.7-3.9 9.7-9.92 0-.6-.05-1.15-.15-1.68h-9.5z"
-                />
-              </svg>
-              Google
-            </Button>
-            <Button variant="outline">
-              <Apple className="mr-2 h-4 w-4" />
-              Apple
-            </Button>
-          </div>
-          <div className="mt-4 text-center text-sm">
-            ¿No tienes una cuenta?{' '}
-            <Link href="#" className="underline">
-              Regístrate
-            </Link>
-          </div>
         </div>
       </div>
       <div className="hidden bg-muted lg:block">
