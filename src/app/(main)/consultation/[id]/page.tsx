@@ -19,15 +19,49 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
-import { patients } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useDocument } from 'react-firebase-hooks/firestore';
+import { doc } from 'firebase/firestore';
+import { db } from '@/firebase';
+import { patientConverter } from '@/lib/data';
+import { Skeleton } from '@/components/ui/skeleton';
+
+function ConsultationLoading() {
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center gap-4">
+          <Skeleton className="h-16 w-16 rounded-full" />
+          <div className="space-y-2">
+            <Skeleton className="h-6 w-72" />
+            <Skeleton className="h-4 w-96" />
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <Skeleton className="h-12 w-full" />
+        <Skeleton className="h-12 w-full" />
+        <Skeleton className="h-12 w-full" />
+        <Skeleton className="h-12 w-full" />
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function InterviewPage() {
   const params = useParams();
   const patientId = params.id as string;
-  const patient = patients.find((p) => p.id === patientId);
+  
+  const patientRef = doc(db, 'patients', patientId).withConverter(patientConverter);
+  const [patientSnapshot, loading, error] = useDocument(patientRef);
+  const patient = patientSnapshot?.data();
 
-  if (!patient) {
+  if (loading) {
+    return <ConsultationLoading />;
+  }
+  
+  if (error || !patient) {
+    console.error(error);
     return notFound();
   }
 
