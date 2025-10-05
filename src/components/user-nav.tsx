@@ -39,15 +39,15 @@ export function UserNav() {
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem asChild>
-            <Link href="/settings">Profile</Link>
+            <Link href="/settings">Perfil</Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
-            <Link href="/settings">Settings</Link>
+            <Link href="/settings">Configuración</Link>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-           <Link href="/">Log out</Link>
+           <Link href="/">Cerrar Sesión</Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

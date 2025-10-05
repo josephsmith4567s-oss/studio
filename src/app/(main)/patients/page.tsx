@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -36,14 +37,14 @@ export default function PatientsPage() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Patients</CardTitle>
+            <CardTitle>Pacientes</CardTitle>
             <CardDescription>
-              Manage your patients and view their health records.
+              Administre sus pacientes y vea sus registros de salud.
             </CardDescription>
           </div>
           <Button size="sm" className="gap-1">
             <PlusCircle className="h-4 w-4" />
-            Add Patient
+            Añadir Paciente
           </Button>
         </div>
       </CardHeader>
@@ -52,13 +53,13 @@ export default function PatientsPage() {
           <TableHeader>
             <TableRow>
               <TableHead className="hidden w-[100px] sm:table-cell">
-                <span className="sr-only">Image</span>
+                <span className="sr-only">Imagen</span>
               </TableHead>
-              <TableHead>Name</TableHead>
+              <TableHead>Nombre</TableHead>
               <TableHead>Email</TableHead>
-              <TableHead className="hidden md:table-cell">Last Visit</TableHead>
+              <TableHead className="hidden md:table-cell">Última Visita</TableHead>
               <TableHead>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">Acciones</span>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -67,7 +68,7 @@ export default function PatientsPage() {
               <TableRow key={patient.id}>
                 <TableCell className="hidden sm:table-cell">
                   <Image
-                    alt="Patient avatar"
+                    alt="Avatar del paciente"
                     className="aspect-square rounded-full object-cover"
                     height="64"
                     src={patient.avatar}
@@ -78,23 +79,23 @@ export default function PatientsPage() {
                 <TableCell className="font-medium">{patient.name}</TableCell>
                 <TableCell>{patient.email}</TableCell>
                 <TableCell className="hidden md:table-cell">
-                  {format(patient.lastVisit, 'MMMM d, yyyy')}
+                  {format(patient.lastVisit, 'd MMMM, yyyy', { locale: es })}
                 </TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button aria-haspopup="true" size="icon" variant="ghost">
                         <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
+                        <span className="sr-only">Abrir menú</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                      <DropdownMenuLabel>Acciones</DropdownMenuLabel>
                       <DropdownMenuItem asChild>
-                        <Link href={`/patients/${patient.id}`}>View Details</Link>
+                        <Link href={`/patients/${patient.id}`}>Ver Detalles</Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
-                      <DropdownMenuItem>Delete</DropdownMenuItem>
+                      <DropdownMenuItem>Editar</DropdownMenuItem>
+                      <DropdownMenuItem>Eliminar</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
@@ -105,7 +106,7 @@ export default function PatientsPage() {
       </CardContent>
       <CardFooter>
         <div className="text-xs text-muted-foreground">
-          Showing <strong>1-5</strong> of <strong>{patients.length}</strong> patients
+          Mostrando <strong>1-5</strong> de <strong>{patients.length}</strong> pacientes
         </div>
       </CardFooter>
     </Card>

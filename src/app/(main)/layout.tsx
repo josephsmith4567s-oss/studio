@@ -30,10 +30,10 @@ import { UserNav } from '@/components/user-nav';
 import { Logo } from '@/components/logo';
 
 const navItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/patients', icon: Users, label: 'Patients' },
-  { href: '/schedule', icon: Calendar, label: 'Schedule' },
-  { href: '/messages', icon: MessageSquare, label: 'Messages' },
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Panel' },
+  { href: '/patients', icon: Users, label: 'Pacientes' },
+  { href: '/schedule', icon: Calendar, label: 'Agenda' },
+  { href: '/messages', icon: MessageSquare, label: 'Mensajes' },
 ];
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
@@ -69,11 +69,11 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
               <SidebarMenuButton
                 asChild
                 isActive={pathname.startsWith('/settings')}
-                tooltip="Settings"
+                tooltip="Configuración"
               >
                 <Link href="/settings">
                   <Settings />
-                  <span>Settings</span>
+                  <span>Configuración</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -89,14 +89,14 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input
                   type="search"
-                  placeholder="Search patients..."
+                  placeholder="Buscar pacientes..."
                   className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
                 />
               </div>
             </form>
             <Button variant="ghost" size="icon" className="rounded-full">
               <Bell className="h-5 w-5" />
-              <span className="sr-only">Toggle notifications</span>
+              <span className="sr-only">Alternar notificaciones</span>
             </Button>
             <UserNav />
           </div>

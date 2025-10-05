@@ -19,36 +19,18 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
-
-const appointmentsForDay = [
-  {
-    time: '10:00 AM',
-    patient: 'Olivia Martin',
-    avatar: 'https://picsum.photos/seed/patient1/40/40',
-    type: 'Telehealth',
-    status: 'Confirmed',
-  },
-  {
-    time: '11:30 AM',
-    patient: 'Jackson Lee',
-    avatar: 'https://picsum.photos/seed/patient2/40/40',
-    type: 'Follow-up',
-    status: 'Confirmed',
-  },
-  {
-    time: '01:00 PM',
-    patient: 'Isabella Nguyen',
-    avatar: 'https://picsum.photos/seed/patient3/40/40',
-    type: 'Routine',
-    status: 'Pending',
-  },
-];
+import { appointments } from '@/lib/data';
 
 export default function SchedulePage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
+
+  const appointmentsForDay = date ? appointments.filter(
+    (appt) => format(appt.startTime, 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
+  ) : [];
 
   return (
     <div className="grid gap-4 md:gap-8 lg:grid-cols-3">
@@ -57,14 +39,14 @@ export default function SchedulePage() {
           <CardHeader>
              <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Schedule</CardTitle>
+                <CardTitle>Agenda</CardTitle>
                 <CardDescription>
-                  Manage your appointments.
+                  Administre sus citas.
                 </CardDescription>
               </div>
               <Button size="sm" className="gap-1">
                 <PlusCircle className="h-4 w-4" />
-                New Appointment
+                Nueva Cita
               </Button>
             </div>
           </CardHeader>
@@ -72,47 +54,51 @@ export default function SchedulePage() {
             <Card>
               <CardHeader>
                 <CardTitle>
-                  {date ? format(date, 'MMMM d, yyyy') : 'Select a date'}
+                  {date ? format(date, "EEEE, d 'de' MMMM", { locale: es }) : 'Seleccione una fecha'}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Time</TableHead>
-                      <TableHead>Patient</TableHead>
-                      <TableHead>Type</TableHead>
-                      <TableHead>Status</TableHead>
+                      <TableHead>Hora</TableHead>
+                      <TableHead>Paciente</TableHead>
+                      <TableHead>Tipo</TableHead>
+                      <TableHead>Estado</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {appointmentsForDay.map((appt) => (
-                      <TableRow key={appt.time}>
-                        <TableCell>{appt.time}</TableCell>
+                    {appointmentsForDay.length > 0 ? appointmentsForDay.map((appt) => (
+                      <TableRow key={appt.id}>
+                        <TableCell>{format(appt.startTime, 'p')}</TableCell>
                         <TableCell>
                           <div className="flex items-center gap-2">
                             <Avatar className="h-8 w-8">
-                              <AvatarImage src={appt.avatar} alt={appt.patient} data-ai-hint="person portrait" />
-                              <AvatarFallback>{appt.patient.charAt(0)}</AvatarFallback>
+                              <AvatarImage src={appt.patient.avatar} alt={appt.patient.name} data-ai-hint="person portrait" />
+                              <AvatarFallback>{appt.patient.name.charAt(0)}</AvatarFallback>
                             </Avatar>
-                            {appt.patient}
+                            {appt.patient.name}
                           </div>
                         </TableCell>
                         <TableCell>{appt.type}</TableCell>
                         <TableCell>
                           <Badge
                             variant={
-                              appt.status === 'Confirmed'
+                              appt.status === 'Completed'
                                 ? 'default'
                                 : 'secondary'
                             }
-                            className={appt.status === 'Confirmed' ? 'bg-green-500/20 text-green-700 border-green-500/20' : ''}
+                            className={appt.status === 'Completed' ? 'bg-green-500/20 text-green-700 border-green-500/20' : ''}
                           >
-                            {appt.status}
+                            {appt.status === 'Completed' ? 'Completada' : appt.status === 'Scheduled' ? 'Programada' : 'Cancelada'}
                           </Badge>
                         </TableCell>
                       </TableRow>
-                    ))}
+                    )) : (
+                      <TableRow>
+                        <TableCell colSpan={4} className="text-center">No hay citas para este día.</TableCell>
+                      </TableRow>
+                    )}
                   </TableBody>
                 </Table>
               </CardContent>
@@ -128,6 +114,7 @@ export default function SchedulePage() {
               selected={date}
               onSelect={setDate}
               className="w-full"
+              locale={es}
             />
           </CardContent>
         </Card>

@@ -2,14 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import {
-  Activity,
   ArrowUpRight,
   CalendarCheck,
   CreditCard,
   DollarSign,
   Users,
 } from 'lucide-react';
-import Link from 'next/link';
 
 import {
   Avatar,
@@ -17,7 +15,6 @@ import {
   AvatarImage,
 } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -40,48 +37,25 @@ import {
 } from '@/components/ui/chart';
 import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
+import { appointments } from '@/lib/data';
 
 const chartData = [
-  { day: 'Mon', appointments: 5 },
-  { day: 'Tue', appointments: 8 },
-  { day: 'Wed', appointments: 6 },
-  { day: 'Thu', appointments: 10 },
-  { day: 'Fri', appointments: 7 },
-  { day: 'Sat', appointments: 3 },
-  { day: 'Sun', appointments: 1 },
+  { day: 'Lun', appointments: 5 },
+  { day: 'Mar', appointments: 8 },
+  { day: 'Mié', appointments: 6 },
+  { day: 'Jue', appointments: 10 },
+  { day: 'Vie', appointments: 7 },
+  { day: 'Sáb', appointments: 3 },
+  { day: 'Dom', appointments: 1 },
 ];
 
 const chartConfig = {
   appointments: {
-    label: 'Appointments',
+    label: 'Citas',
     color: 'hsl(var(--chart-1))',
   },
 };
-
-const appointments = [
-  {
-    name: 'Olivia Martin',
-    email: 'olivia.martin@email.com',
-    time: '10:00 AM',
-    type: 'Telehealth',
-    avatar: 'https://picsum.photos/seed/patient1/40/40',
-  },
-  {
-    name: 'Jackson Lee',
-    email: 'jackson.lee@email.com',
-    time: '11:30 AM',
-    type: 'Follow-up',
-    avatar: 'https://picsum.photos/seed/patient2/40/40',
-  },
-  {
-    name: 'Isabella Nguyen',
-    email: 'isabella.nguyen@email.com',
-    time: '01:00 PM',
-    type: 'Routine',
-    avatar: 'https://picsum.photos/seed/patient3/40/40',
-  },
-];
-
 
 export default function DashboardPage() {
   const [currentDate, setCurrentDate] = useState<Date | null>(null);
@@ -96,52 +70,52 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Today's Revenue
+              Ingresos de Hoy
             </CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">$4,231.89</div>
             <p className="text-xs text-muted-foreground">
-              +20.1% from last month
+              +20.1% desde el mes pasado
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Patients</CardTitle>
+            <CardTitle className="text-sm font-medium">Pacientes Totales</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">+235</div>
             <p className="text-xs text-muted-foreground">
-              +10 since last week
+              +10 desde la semana pasada
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Today's Appointments
+              Citas de Hoy
             </CardTitle>
             <CalendarCheck className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">12</div>
             <p className="text-xs text-muted-foreground">
-              3 remaining
+              3 restantes
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Pending Invoices</CardTitle>
+            <CardTitle className="text-sm font-medium">Facturas Pendientes</CardTitle>
             <CreditCard className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">5</div>
             <p className="text-xs text-muted-foreground">
-              2 overdue
+              2 vencidas
             </p>
           </CardContent>
         </Card>
@@ -149,36 +123,36 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:gap-8 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Today's Appointments</CardTitle>
-            <CardDescription>{currentDate ? format(currentDate, "EEEE, MMMM do") : 'Loading...'}</CardDescription>
+            <CardTitle>Citas de Hoy</CardTitle>
+            <CardDescription>{currentDate ? format(currentDate, "EEEE, d 'de' MMMM", { locale: es }) : 'Cargando...'}</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Patient</TableHead>
-                  <TableHead className="hidden sm:table-cell">Type</TableHead>
-                  <TableHead className="text-right">Time</TableHead>
+                  <TableHead>Paciente</TableHead>
+                  <TableHead className="hidden sm:table-cell">Tipo</TableHead>
+                  <TableHead className="text-right">Hora</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {appointments.map((appointment) => (
-                  <TableRow key={appointment.email}>
+                {appointments.slice(0,3).map((appointment) => (
+                  <TableRow key={appointment.id}>
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <Avatar className="hidden h-9 w-9 sm:flex">
-                          <AvatarImage src={appointment.avatar} alt="Avatar" data-ai-hint="person portrait" />
+                          <AvatarImage src={appointment.patient.avatar} alt="Avatar" data-ai-hint="person portrait" />
                           <AvatarFallback>
-                            {appointment.name.charAt(0)}
+                            {appointment.patient.name.charAt(0)}
                           </AvatarFallback>
                         </Avatar>
-                        <div className="font-medium">{appointment.name}</div>
+                        <div className="font-medium">{appointment.patient.name}</div>
                       </div>
                     </TableCell>
                      <TableCell className="hidden sm:table-cell">
                       <Badge variant="outline">{appointment.type}</Badge>
                     </TableCell>
-                    <TableCell className="text-right">{appointment.time}</TableCell>
+                    <TableCell className="text-right">{format(appointment.startTime, 'p')}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -187,9 +161,9 @@ export default function DashboardPage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Weekly Activity</CardTitle>
+            <CardTitle>Actividad Semanal</CardTitle>
             <CardDescription>
-              A summary of appointments this week.
+              Un resumen de las citas de esta semana.
             </CardDescription>
           </CardHeader>
           <CardContent>

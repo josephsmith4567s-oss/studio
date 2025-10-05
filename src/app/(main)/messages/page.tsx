@@ -18,17 +18,17 @@ import { Badge } from '@/components/ui/badge';
 
 export default function MessagesPage() {
   const [selectedConversation, setSelectedConversation] =
-    useState<Conversation>(conversations[0]);
+    useState<Conversation | undefined>(conversations[0]);
 
   return (
     <Card className="h-[calc(100vh-8rem)]">
       <div className="grid h-full grid-cols-1 md:grid-cols-3">
         <div className="flex flex-col border-r">
           <CardHeader>
-            <CardTitle>Messages</CardTitle>
+            <CardTitle>Mensajes</CardTitle>
             <div className="relative mt-2">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input placeholder="Search conversations..." className="pl-8" />
+              <Input placeholder="Buscar conversaciones..." className="pl-8" />
             </div>
           </CardHeader>
           <ScrollArea className="flex-1">
@@ -39,7 +39,7 @@ export default function MessagesPage() {
                   onClick={() => setSelectedConversation(convo)}
                   className={cn(
                     'flex items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-all hover:bg-accent',
-                    selectedConversation.id === convo.id && 'bg-accent'
+                    selectedConversation?.id === convo.id && 'bg-accent'
                   )}
                 >
                   <Avatar className="h-10 w-10">
@@ -60,7 +60,7 @@ export default function MessagesPage() {
           </ScrollArea>
         </div>
         <div className="flex flex-col md:col-span-2">
-          {selectedConversation && (
+          {selectedConversation ? (
             <>
               <div className="flex items-center gap-3 border-b p-4">
                 <Avatar className="h-10 w-10">
@@ -102,7 +102,7 @@ export default function MessagesPage() {
               <div className="border-t p-4">
                 <form className="relative">
                   <Input
-                    placeholder="Type a message..."
+                    placeholder="Escribe un mensaje..."
                     className="pr-12"
                   />
                   <Button
@@ -111,11 +111,15 @@ export default function MessagesPage() {
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 h-7 w-7"
                   >
                     <Send className="h-4 w-4" />
-                    <span className="sr-only">Send</span>
+                    <span className="sr-only">Enviar</span>
                   </Button>
                 </form>
               </div>
             </>
+          ) : (
+             <div className="flex h-full items-center justify-center">
+                <p className="text-muted-foreground">Seleccione una conversación para empezar</p>
+             </div>
           )}
         </div>
       </div>

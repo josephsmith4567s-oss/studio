@@ -15,24 +15,24 @@ import { Checkbox } from '@/components/ui/checkbox';
 export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-3xl font-headline mb-6">Settings</h1>
+      <h1 className="text-3xl font-headline mb-6">Configuración</h1>
       <Tabs defaultValue="profile">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="profile">Profile</TabsTrigger>
-          <TabsTrigger value="security">Security</TabsTrigger>
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
+          <TabsTrigger value="profile">Perfil</TabsTrigger>
+          <TabsTrigger value="security">Seguridad</TabsTrigger>
+          <TabsTrigger value="notifications">Notificaciones</TabsTrigger>
         </TabsList>
         <TabsContent value="profile">
           <Card>
             <CardHeader>
-              <CardTitle>Profile</CardTitle>
+              <CardTitle>Perfil</CardTitle>
               <CardDescription>
-                Manage your personal information.
+                Administre su información personal.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name">Name</Label>
+                <Label htmlFor="name">Nombre</Label>
                 <Input id="name" defaultValue="Dr. Roberts" />
               </div>
               <div className="space-y-2">
@@ -41,25 +41,25 @@ export default function SettingsPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button>Save Changes</Button>
+              <Button>Guardar Cambios</Button>
             </CardFooter>
           </Card>
         </TabsContent>
         <TabsContent value="security">
           <Card>
             <CardHeader>
-              <CardTitle>Security</CardTitle>
+              <CardTitle>Seguridad</CardTitle>
               <CardDescription>
-                Update your password and enable two-factor authentication.
+                Actualice su contraseña y habilite la autenticación de dos factores.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="current-password">Current Password</Label>
+                <Label htmlFor="current-password">Contraseña Actual</Label>
                 <Input id="current-password" type="password" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="new-password">New Password</Label>
+                <Label htmlFor="new-password">Nueva Contraseña</Label>
                 <Input id="new-password" type="password" />
               </div>
                <div className="flex items-center space-x-2">
@@ -68,48 +68,48 @@ export default function SettingsPage() {
                   htmlFor="2fa"
                   className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                 >
-                  Enable Two-Factor Authentication (2FA)
+                  Habilitar Autenticación de Dos Factores (2FA)
                 </label>
               </div>
             </CardContent>
             <CardFooter>
-              <Button>Update Password</Button>
+              <Button>Actualizar Contraseña</Button>
             </CardFooter>
           </Card>
         </TabsContent>
         <TabsContent value="notifications">
           <Card>
             <CardHeader>
-              <CardTitle>Notifications</CardTitle>
+              <CardTitle>Notificaciones</CardTitle>
               <CardDescription>
-                Manage how you receive notifications.
+                Administre cómo recibe las notificaciones.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between rounded-lg border p-4">
                  <div>
-                    <h3 className="font-medium">Email Notifications</h3>
-                    <p className="text-sm text-muted-foreground">Receive important updates via email.</p>
+                    <h3 className="font-medium">Notificaciones por Email</h3>
+                    <p className="text-sm text-muted-foreground">Recibir actualizaciones importantes por email.</p>
                  </div>
                  <Checkbox defaultChecked />
               </div>
                <div className="flex items-center justify-between rounded-lg border p-4">
                  <div>
-                    <h3 className="font-medium">Push Notifications</h3>
-                    <p className="text-sm text-muted-foreground">Get real-time alerts on your devices.</p>
+                    <h3 className="font-medium">Notificaciones Push</h3>
+                    <p className="text-sm text-muted-foreground">Recibir alertas en tiempo real en sus dispositivos.</p>
                  </div>
                  <Checkbox defaultChecked />
               </div>
                <div className="flex items-center justify-between rounded-lg border p-4">
                  <div>
-                    <h3 className="font-medium">New Message Alerts</h3>
-                    <p className="text-sm text-muted-foreground">Notify me when I receive a new message.</p>
+                    <h3 className="font-medium">Alertas de Nuevo Mensaje</h3>
+                    <p className="text-sm text-muted-foreground">Notificarme cuando reciba un nuevo mensaje.</p>
                  </div>
                  <Checkbox defaultChecked />
               </div>
             </CardContent>
              <CardFooter>
-              <Button>Save Preferences</Button>
+              <Button>Guardar Preferencias</Button>
             </CardFooter>
           </Card>
         </TabsContent>

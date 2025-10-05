@@ -18,8 +18,8 @@ export function SummarizeHistory({ history }: { history: string }) {
     if (!medicalHistory.trim()) {
         toast({
             variant: "destructive",
-            title: "Input Required",
-            description: "Please provide medical history to summarize.",
+            title: "Entrada Requerida",
+            description: "Por favor, proporcione el historial médico para resumir.",
         });
         return;
     }
@@ -32,7 +32,7 @@ export function SummarizeHistory({ history }: { history: string }) {
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: 'Failed to summarize patient history.',
+        description: 'No se pudo resumir el historial del paciente.',
       });
       console.error(error);
     } finally {
@@ -44,18 +44,18 @@ export function SummarizeHistory({ history }: { history: string }) {
     <div className="space-y-4">
       <div>
         <label htmlFor="medical-history" className="text-sm font-medium">
-          Patient Medical History
+          Historial Médico del Paciente
         </label>
         <Textarea
           id="medical-history"
           value={medicalHistory}
           onChange={(e) => setMedicalHistory(e.target.value)}
-          placeholder="Enter patient's medical history..."
+          placeholder="Ingrese el historial médico del paciente..."
           className="mt-1 min-h-[120px]"
         />
       </div>
       <Button onClick={handleSummarize} disabled={isLoading}>
-        {isLoading ? 'Summarizing...' : 'Summarize with AI'}
+        {isLoading ? 'Resumiendo...' : 'Resumir con IA'}
         {!isLoading && <Sparkles className="ml-2 h-4 w-4" />}
       </Button>
 
@@ -64,7 +64,7 @@ export function SummarizeHistory({ history }: { history: string }) {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Sparkles className="text-primary" />
-              AI Summary
+              Resumen de IA
             </CardTitle>
           </CardHeader>
           <CardContent>

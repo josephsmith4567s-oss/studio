@@ -1,3 +1,4 @@
+'use client';
 import {
   Avatar,
   AvatarFallback,
@@ -25,6 +26,7 @@ import { patients } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { CalendarIcon, User, Mail, Phone, Home } from 'lucide-react';
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 import { SummarizeHistory } from './summarize-history';
 
 export default function PatientDetailPage({ params }: { params: { id: string } }) {
@@ -39,17 +41,17 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
       <div className="lg:col-span-2 grid auto-rows-max items-start gap-4 md:gap-8">
         <Tabs defaultValue="overview">
           <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="appointments">Appointments</TabsTrigger>
-            <TabsTrigger value="notes">Notes</TabsTrigger>
-            <TabsTrigger value="files">Files</TabsTrigger>
+            <TabsTrigger value="overview">Resumen</TabsTrigger>
+            <TabsTrigger value="appointments">Citas</TabsTrigger>
+            <TabsTrigger value="notes">Notas</TabsTrigger>
+            <TabsTrigger value="files">Archivos</TabsTrigger>
           </TabsList>
           <TabsContent value="overview">
             <Card>
               <CardHeader>
-                <CardTitle>AI-Powered Summary</CardTitle>
+                <CardTitle>Resumen con IA</CardTitle>
                 <CardDescription>
-                  Generate a concise summary of the patient's medical history using AI.
+                  Genere un resumen conciso del historial médico del paciente usando IA.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -60,27 +62,27 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
           <TabsContent value="appointments">
              <Card>
                 <CardHeader>
-                    <CardTitle>Appointment History</CardTitle>
+                    <CardTitle>Historial de Citas</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Date</TableHead>
-                                <TableHead>Type</TableHead>
-                                <TableHead>Status</TableHead>
+                                <TableHead>Fecha</TableHead>
+                                <TableHead>Tipo</TableHead>
+                                <TableHead>Estado</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             <TableRow>
-                                <TableCell>{format(new Date(), 'PPP')}</TableCell>
-                                <TableCell>Telehealth</TableCell>
-                                <TableCell><Badge>Completed</Badge></TableCell>
+                                <TableCell>{format(new Date(), 'PPP', { locale: es })}</TableCell>
+                                <TableCell>Telemedicina</TableCell>
+                                <TableCell><Badge>Completada</Badge></TableCell>
                             </TableRow>
                             <TableRow>
-                                <TableCell>{format(new Date('2023-10-15'), 'PPP')}</TableCell>
-                                <TableCell>Routine Check-up</TableCell>
-                                <TableCell><Badge>Completed</Badge></TableCell>
+                                <TableCell>{format(new Date('2023-10-15'), 'PPP', { locale: es })}</TableCell>
+                                <TableCell>Revisión de Rutina</TableCell>
+                                <TableCell><Badge>Completada</Badge></TableCell>
                             </TableRow>
                         </TableBody>
                     </Table>
@@ -99,7 +101,7 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
             <div>
               <CardTitle className="font-headline text-2xl">{patient.name}</CardTitle>
               <CardDescription>
-                {patient.age} years old, {patient.gender}
+                {patient.age} años, {patient.gender === 'Female' ? 'Femenino' : 'Masculino'}
               </CardDescription>
             </div>
           </CardHeader>
@@ -120,17 +122,17 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
         </Card>
          <Card className="mt-4">
             <CardHeader>
-                <CardTitle>Upcoming Appointment</CardTitle>
+                <CardTitle>Próxima Cita</CardTitle>
             </CardHeader>
             <CardContent>
                 <div className="flex items-center gap-4">
                     <CalendarIcon className="h-8 w-8 text-muted-foreground" />
                     <div>
-                        <p className="font-semibold">{format(new Date(), "EEEE, MMMM do")}</p>
-                        <p className="text-sm text-muted-foreground">10:00 AM - Telehealth</p>
+                        <p className="font-semibold">{format(new Date(), "EEEE, d 'de' MMMM", { locale: es })}</p>
+                        <p className="text-sm text-muted-foreground">10:00 AM - Telemedicina</p>
                     </div>
                 </div>
-                 <Button className="mt-4 w-full">Join Video Call</Button>
+                 <Button className="mt-4 w-full">Unirse a Videollamada</Button>
             </CardContent>
          </Card>
       </div>
