@@ -60,8 +60,8 @@ export default function InterviewPage() {
       preparacionEntorno: '',
       revisionDocumentacion: '',
       prepEtica: false,
-      matHistoria: false,
-      matConsentimiento: false,
+      matHistoria: null,
+      matConsentimiento: null,
       matReloj: false,
       otrosMateriales: '',
       inicioConsentimiento: false,
@@ -177,10 +177,12 @@ export default function InterviewPage() {
                   </div>
                   <div className="space-y-2">
                     <h3 className="font-medium">Checklist de Materiales</h3>
-                    <div className="pl-4 space-y-2">
-                        <FormField control={methods.control} name="matHistoria" render={({ field }) => (<FormItem className="flex items-center space-x-2"><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl><FormLabel>Historia clínica</FormLabel></FormItem>)} />
-                        <FormField control={methods.control} name="matConsentimiento" render={({ field }) => (<FormItem className="flex items-center space-x-2"><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl><FormLabel>Formularios de consentimiento informado</FormLabel></FormItem>)} />
-                        <FormField control={methods.control} name="matReloj" render={({ field }) => (<FormItem className="flex items-center space-x-2"><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl><FormLabel>Reloj</FormLabel></FormItem>)} />
+                    <div className="pl-4 space-y-4">
+                        <FormField control={methods.control} name="matHistoria" render={({ field }) => (<FormItem><FormLabel>Historia clínica</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl></FormItem>)} />
+                        <FormField control={methods.control} name="matConsentimiento" render={({ field }) => (<FormItem><FormLabel>Formularios de consentimiento informado</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl></FormItem>)} />
+                        <div className="flex items-center space-x-2">
+                            <FormField control={methods.control} name="matReloj" render={({ field }) => (<FormItem className="flex items-center space-x-2"><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl><FormLabel>Reloj</FormLabel></FormItem>)} />
+                        </div>
                         <FormField control={methods.control} name="otrosMateriales" render={({ field }) => (<FormItem><FormControl><Input className="mt-1" placeholder="[Otros materiales, ej: pañuelos, agua...]" {...field} /></FormControl></FormItem>)} />
                     </div>
                   </div>
