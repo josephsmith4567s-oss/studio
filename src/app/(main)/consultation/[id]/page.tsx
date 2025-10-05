@@ -60,7 +60,6 @@ export default function InterviewPage() {
       preparacionEntorno: '',
       revisionDocumentacion: '',
       prepEtica: false,
-      matHistoria: null,
       matConsentimiento: null,
       matReloj: false,
       otrosMateriales: '',
@@ -178,7 +177,6 @@ export default function InterviewPage() {
                   <div className="space-y-2">
                     <h3 className="font-medium">Checklist de Materiales</h3>
                     <div className="pl-4 space-y-4">
-                        <FormField control={methods.control} name="matHistoria" render={({ field }) => (<FormItem><FormLabel>Historia clínica</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl></FormItem>)} />
                         <FormField control={methods.control} name="matConsentimiento" render={({ field }) => (<FormItem><FormLabel>Formularios de consentimiento informado</FormLabel><FormControl><Input type="file" onChange={(e) => field.onChange(e.target.files)} /></FormControl></FormItem>)} />
                         <div className="flex items-center space-x-2">
                             <FormField control={methods.control} name="matReloj" render={({ field }) => (<FormItem className="flex items-center space-x-2"><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl><FormLabel>Reloj</FormLabel></FormItem>)} />
@@ -208,7 +206,7 @@ export default function InterviewPage() {
                 </AccordionTrigger>
                 <AccordionContent className="space-y-6 pt-2">
                   <p className="text-sm text-muted-foreground">
-                    Objetivo: Recogida Exhaustiva de Información.
+                    Objetivo: Recogida Exhaustiva de Información para la Historia Clínica.
                   </p>
                   <div className="space-y-2">
                     <h3 className="font-semibold">
