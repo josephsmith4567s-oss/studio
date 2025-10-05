@@ -59,11 +59,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 xl:min-h-screen">
-      <div className="flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto grid w-[400px] gap-8">
-          <div className="grid gap-4">
-             <Logo className="mb-4" />
+    <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-12">
+      <div className="lg:col-span-5 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto grid w-full max-w-md gap-8">
+          <div className="grid gap-4 text-center">
+             <div className='flex justify-center'>
+              <Logo className="mb-4" />
+            </div>
             <h1 className="text-3xl font-bold font-headline">Accede a tu cuenta</h1>
             <p className="text-balance text-muted-foreground">
               Nos alegramos de verte de nuevo por aquí.
@@ -76,7 +78,7 @@ export default function LoginPage() {
              </Alert>
            )}
           <form onSubmit={handleLogin} className="grid gap-6">
-            <div className="grid gap-3">
+            <div className="grid gap-3 text-left">
               <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
@@ -86,10 +88,10 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={loading}
-                className="h-11"
+                className="h-11 text-base"
               />
             </div>
-            <div className="grid gap-3">
+            <div className="grid gap-3 text-left">
               <div className="flex items-center">
                 <Label htmlFor="password">Contraseña</Label>
                 <Link
@@ -106,7 +108,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={loading}
-                className="h-11"
+                className="h-11 text-base"
               />
             </div>
             <Button type="submit" className="w-full h-11 text-base" disabled={loading}>
@@ -115,7 +117,7 @@ export default function LoginPage() {
           </form>
         </div>
       </div>
-      <div className="hidden bg-muted lg:block">
+      <div className="hidden bg-muted lg:block lg:col-span-7">
         {loginBackground && (
           <Image
             src={loginBackground.imageUrl}
