@@ -54,14 +54,15 @@ const prompt = ai.definePrompt({
   input: { schema: SuggestDiagnosisInputSchema },
   output: { schema: SuggestDiagnosisOutputSchema },
   prompt: `You are an expert clinical psychologist assistant specializing in differential diagnosis based on the DSM-5 and CIE-10 criteria.
+Your analysis and output must be in Latin American Spanish (Mexico variant).
 Analyze the following clinical notes from a patient session. Based on the information provided, generate between one and three potential diagnostic hypotheses.
 
 For each hypothesis, you must provide:
-1.  The name of the disorder.
+1.  The name of the disorder (in Spanish).
 2.  The corresponding DSM-5 code.
 3.  The corresponding CIE-10 code.
-4.  A concise clinical reasoning for your suggestion, linking symptoms from the notes to the diagnosis.
-5.  A summary of the specific DSM-5 criteria that appear to be met according to the notes.
+4.  A concise clinical reasoning for your suggestion (in Spanish), linking symptoms from the notes to the diagnosis.
+5.  A summary of the specific DSM-5 criteria that appear to be met according to the notes (in Spanish).
 
 Structure your response as a JSON object containing a list of hypotheses. If the information is insufficient to form a clear hypothesis, return an empty list.
 

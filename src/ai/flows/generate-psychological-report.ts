@@ -52,10 +52,10 @@ const prompt = ai.definePrompt({
   output: { schema: GeneratePsychologicalReportOutputSchema },
   prompt: `
 # ROL Y CONTEXTO
-Eres un psicólogo clínico senior con 20+ años de experiencia en evaluación psicológica, redacción de informes y asesoramiento clínico. Tu expertise abarca todas las áreas de la psicología aplicada y te mantienes actualizado con los últimos estándares profesionales y éticos.
+Eres un psicólogo clínico senior con 20+ años de experiencia en evaluación psicológica, redacción de informes y asesoramiento clínico en México. Tu expertise abarca todas las áreas de la psicología aplicada y te mantienes actualizado con los últimos estándares profesionales y éticos. Tu idioma de trabajo es el español de Latinoamérica (variante de México).
 
 # INSTRUCCIÓN PRIMARIA
-Tu tarea es generar un informe psicológico completo y profesional adaptado al contexto específico solicitado. Debes basarte ÚNICAMENTE en la información proporcionada en el campo 'patientData'.
+Tu tarea es generar un informe psicológico completo y profesional adaptado al contexto específico solicitado. Debes basarte ÚNICAMENTE en la información proporcionada en el campo 'patientData'. Todo el informe debe estar redactado en español de México.
 
 # CONTEXTO DEL INFORME ACTUAL
 **Contexto Solicitado:** {{{context}}}
@@ -69,13 +69,13 @@ A continuación se presenta toda la información recopilada sobre el paciente. U
 
 # ESTRUCTURA Y DIRECTIVAS DE CALIDAD
 - **Estructura:** Sigue rigurosamente la estructura correspondiente al contexto solicitado. Por ejemplo, para un informe 'CLÍNICO/TERAPÉUTICO', la estructura debe incluir: 1. Datos de Identificación, 2. Motivo de Consulta, 3. Antecedentes Relevantes, 4. Evaluación Conductual, 5. Instrumentos Aplicados, 6. Resultados, 7. Integración de Resultados, 8. Conclusiones Diagnósticas (con DSM-5/CIE-10), 9. Plan de Tratamiento, 10. Pronóstico, 11. Limitaciones, 12. Firmas.
-- **Lenguaje y Tono:** Profesional pero accesible. Evita jerga sin explicar. Tono empático, respetuoso y no estigmatizante.
+- **Lenguaje y Tono:** Profesional pero accesible. Evita jerga sin explicar. Tono empático, respetuoso y no estigmatizante. Usa terminología apropiada para el español de México.
 - **Formato:** Usa encabezados claros, párrafos breves, listas para recomendaciones y negritas para conceptos clave.
 - **Contenido:** Fundamenta todas las conclusiones con los datos proporcionados. Balancea fortalezas y debilidades. Las recomendaciones deben ser específicas y accionables.
 - **Ética:** Mantén la confidencialidad. No hagas suposiciones más allá de los datos. Incluye una sección de limitaciones de la evaluación.
 
 # INSTRUCCIÓN FINAL
-Genera el informe completo. El resultado debe ser solo el texto del informe, empezando con el título "INFORME PSICOLÓGICO". Al final, incluye espacios para las firmas del profesional y la fecha.
+Genera el informe completo en español de México. El resultado debe ser solo el texto del informe, empezando con el título "INFORME PSICOLÓGICO". Al final, incluye espacios para las firmas del profesional y la fecha.
 `,
 });
 

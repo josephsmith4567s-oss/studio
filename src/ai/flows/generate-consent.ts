@@ -34,7 +34,7 @@ const prompt = ai.definePrompt({
   name: 'generateConsentPrompt',
   input: { schema: GenerateConsentInputSchema },
   output: { schema: GenerateConsentOutputSchema },
-  prompt: `You are an expert legal assistant for clinical psychologists. Your task is to generate a comprehensive informed consent document in Spanish.
+  prompt: `You are an expert legal assistant for clinical psychologists. Your task is to generate a comprehensive informed consent document in Latin American Spanish (Mexico variant).
 
 The document should be professional, clear, and cover all necessary legal and ethical aspects for psychotherapy. Personalize the document with the following information:
 - Patient's Name: {{{patientName}}}

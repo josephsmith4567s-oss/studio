@@ -47,6 +47,7 @@ const prompt = ai.definePrompt({
 The table must have the following columns in this exact order: **Nombre, Parentesco, Edad, Ocupación, Escolaridad, Carácter, Sentimiento, Relación**.
 
 Analyze the following narrative and extract the information for each person mentioned. Infer the data for each column based on the text. If a piece of information for a specific column is not mentioned, leave that cell blank.
+All text in the output table must be in Latin American Spanish (Mexico variant).
 
 The output should be ONLY the Markdown table text. Do not include any other text, titles, or explanations.
 

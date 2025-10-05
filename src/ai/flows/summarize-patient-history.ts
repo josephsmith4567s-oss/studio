@@ -32,7 +32,7 @@ const prompt = ai.definePrompt({
   name: 'summarizePatientHistoryPrompt',
   input: {schema: SummarizePatientHistoryInputSchema},
   output: {schema: SummarizePatientHistoryOutputSchema},
-  prompt: `You are an expert medical summarizer. Please provide a concise summary of the following medical history:\n\n{{{medicalHistory}}}`,
+  prompt: `You are an expert medical summarizer. Please provide a concise summary of the following medical history. The summary must be in Latin American Spanish (Mexico variant).\n\n{{{medicalHistory}}}`,
 });
 
 const summarizePatientHistoryFlow = ai.defineFlow(
