@@ -1,9 +1,10 @@
 import { addDays, subDays, subHours, subMinutes } from 'date-fns';
 import { PlaceHolderImages } from './placeholder-images';
+import { DocumentData, QueryDocumentSnapshot } from 'firebase/firestore';
 
 const findImage = (id: string) => PlaceHolderImages.find((img) => img.id === id)?.imageUrl || '';
 
-export type Patient = {
+export interface Patient {
   id: string;
   name: string;
   email: string;
@@ -14,7 +15,42 @@ export type Patient = {
   phone: string;
   address: string;
   medicalHistory: string;
+  psychologistId?: string; // Foreign key to the psychologist
+}
+
+export const patientConverter = {
+  toFirestore: (patient: Patient): DocumentData => {
+    return {
+      name: patient.name,
+      email: patient.email,
+      avatar: patient.avatar,
+      lastVisit: patient.lastVisit,
+      gender: patient.gender,
+      age: patient.age,
+      phone: patient.phone,
+      address: patient.address,
+      medicalHistory: patient.medicalHistory,
+      psychologistId: patient.psychologistId,
+    };
+  },
+  fromFirestore: (snapshot: QueryDocumentSnapshot, options: any): Patient => {
+    const data = snapshot.data(options);
+    return {
+      id: snapshot.id,
+      name: data.name,
+      email: data.email,
+      avatar: data.avatar,
+      lastVisit: data.lastVisit.toDate(),
+      gender: data.gender,
+      age: data.age,
+      phone: data.phone,
+      address: data.address,
+      medicalHistory: data.medicalHistory,
+      psychologistId: data.psychologistId,
+    };
+  }
 };
+
 
 export const patients: Patient[] = [];
 

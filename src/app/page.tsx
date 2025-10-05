@@ -3,21 +3,60 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Apple, BotMessageSquare } from 'lucide-react';
+import { Apple } from 'lucide-react';
+import React, { useState } from 'react';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Logo } from '@/components/logo';
+import { auth } from '@/firebase';
+import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+
 
 export default function LoginPage() {
   const router = useRouter();
   const loginBackground = PlaceHolderImages.find((img) => img.id === 'login-background');
+  const [email, setEmail] = useState('superadmin@integrumpsi.com');
+  const [password, setPassword] = useState('password');
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const { toast } = useToast();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    router.push('/dashboard');
+    setError(null);
+    setLoading(true);
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      toast({
+        title: "Inicio de sesión exitoso",
+        description: "Bienvenido de nuevo.",
+      });
+      router.push('/dashboard');
+    } catch (error: any) {
+        let errorMessage = "Ocurrió un error inesperado.";
+        switch (error.code) {
+            case "auth/invalid-email":
+                errorMessage = "El formato del correo electrónico no es válido.";
+                break;
+            case "auth/user-not-found":
+            case "auth/wrong-password":
+            case "auth/invalid-credential":
+                errorMessage = "La contraseña o el correo electrónico no son correctos.";
+                break;
+            default:
+                errorMessage = "No se pudo iniciar sesión. Por favor, inténtelo de nuevo.";
+                break;
+        }
+        setError(errorMessage);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -31,6 +70,12 @@ export default function LoginPage() {
               Ingresa tu email para iniciar sesión en tu cuenta
             </p>
           </div>
+           {error && (
+             <Alert variant="destructive">
+                <AlertTitle>Error de inicio de sesión</AlertTitle>
+                <AlertDescription>{error}</AlertDescription>
+             </Alert>
+           )}
           <form onSubmit={handleLogin} className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
@@ -39,7 +84,9 @@ export default function LoginPage() {
                 type="email"
                 placeholder="m@example.com"
                 required
-                defaultValue="superadmin@integrumpsi.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
               />
             </div>
             <div className="grid gap-2">
@@ -52,10 +99,17 @@ export default function LoginPage() {
                   ¿Olvidaste tu contraseña?
                 </Link>
               </div>
-              <Input id="password" type="password" required defaultValue="password" />
+              <Input
+                id="password"
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
+              />
             </div>
-            <Button type="submit" className="w-full">
-              Iniciar Sesión
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading ? 'Iniciando Sesión...' : 'Iniciar Sesión'}
             </Button>
           </form>
           <div className="relative">
