@@ -18,7 +18,6 @@ import {
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useDocument } from 'react-firebase-hooks/firestore';
@@ -26,8 +25,9 @@ import { doc } from 'firebase/firestore';
 import { db } from '@/firebase';
 import { patientConverter } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
-import { FormField, FormItem, FormControl, FormLabel } from '@/components/ui/form';
+import { FormField, FormItem, FormControl, FormLabel, FormDescription } from '@/components/ui/form';
 import { DiagnosisTool } from './diagnosis-tool';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 function ConsultationLoading() {
   return (
@@ -56,30 +56,32 @@ export default function InterviewPage() {
   const patientId = params.id as string;
   
   const methods = useForm({
+    // Default values aligned with the new structure
     defaultValues: {
-      preparacionEntorno: '',
-      revisionDocumentacion: '',
-      prepEtica: false,
-      matConsentimiento: null,
-      matReloj: false,
-      otrosMateriales: '',
-      inicioConsentimiento: false,
+      estadoCivil: '',
+      escolaridadOcupacion: '',
+      personaResponsable: '',
       motivoConsulta: '',
-      seguimientoMotivo: '',
-      historiaPersonal: '',
-      conducta: '',
-      cognicion: '',
-      emocion: '',
-      fisiologia: '',
-      evaluacionRiesgo: '',
-      expectativas: '',
-      recursos: '',
-      resumenFeedback: '',
-      impresionInicial: '',
-      propuestaObjetivos: '',
-      acuerdoLogistico: '',
-      registroHistoria: '',
-      planificacionSesion: '',
+      historiaProblemaActual: '',
+      antecedentesMedicos: '',
+      antecedentesPsicologicos: '',
+      desarrolloEvolutivo: '',
+      habitos: '',
+      antecedentesFamiliares: '',
+      dinamicaFamiliar: '',
+      historiaSaludMentalFamiliar: '',
+      historiaAcademicaLaboral: '',
+      areaSocialEmocional: '',
+      aparienciaConducta: '',
+      animoAfecto: '',
+      pensamiento: '',
+      orientacionMemoria: '',
+      pruebasAplicadas: '',
+      diagnosticoClinico: '',
+      formulacionClinica: '',
+      planTratamiento: '',
+      objetivosTerapeuticos: '',
+      consentimientoInformado: null,
     }
   });
 
@@ -115,187 +117,213 @@ export default function InterviewPage() {
                 <div>
                     <CardTitle>Protocolo de Consulta para: {patient.name}</CardTitle>
                     <CardDescription>
-                    Protocolo detallado y estandarizado para adultos, basado en las
-                    mejores prácticas y estándares éticos.
+                      Historia clínica estructurada para la evaluación integral del paciente.
                     </CardDescription>
                 </div>
             </div>
           </CardHeader>
           <CardContent>
-            <Accordion type="multiple" className="w-full" defaultValue={['item-1', 'item-3', 'item-5']}>
+            <Accordion type="multiple" className="w-full" defaultValue={['item-1', 'item-2', 'item-3']}>
+              
               <AccordionItem value="item-1">
                 <AccordionTrigger className="text-lg font-semibold">
-                  SECCIÓN 1: PREPARACIÓN Y CONTEXTO
+                  1. Datos de identificación
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                  <div className="space-y-2">
-                    <h3 className="font-medium">Tareas Previas a la Consulta</h3>
-                    <div className="pl-4 space-y-2">
-                      <FormField
+                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-1">
+                          <Label>Nombre Completo</Label>
+                          <Input value={patient.name} readOnly />
+                      </div>
+                       <div className="space-y-1">
+                          <Label>Edad</Label>
+                          <Input value={patient.age} readOnly />
+                      </div>
+                       <div className="space-y-1">
+                          <Label>Género</Label>
+                          <Input value={patient.gender === 'Female' ? 'Femenino' : 'Masculino'} readOnly />
+                      </div>
+                       <FormField
                         control={methods.control}
-                        name="preparacionEntorno"
+                        name="estadoCivil"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Preparación del entorno físico o digital:</FormLabel>
+                            <FormLabel>Estado civil</FormLabel>
                             <FormControl>
-                              <Input placeholder="[Entorno adecuado, privado y sin interrupciones]" {...field} />
+                               <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Seleccione..." />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="soltero">Soltero/a</SelectItem>
+                                  <SelectItem value="casado">Casado/a</SelectItem>
+                                  <SelectItem value="divorciado">Divorciado/a</SelectItem>
+                                  <SelectItem value="viudo">Viudo/a</SelectItem>
+                                  <SelectItem value="union_libre">Unión libre</SelectItem>
+                                </SelectContent>
+                              </Select>
                             </FormControl>
                           </FormItem>
                         )}
                       />
-                      <FormField
+                       <FormField
                         control={methods.control}
-                        name="revisionDocumentacion"
+                        name="escolaridadOcupacion"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Revisión de documentación previa:</FormLabel>
+                            <FormLabel>Escolaridad / Ocupación</FormLabel>
                             <FormControl>
-                              <Input placeholder="[Historiales, informes, derivaciones...]" {...field} />
+                              <Input placeholder="Ej: Licenciatura en Marketing / Gerente de Ventas" {...field} />
                             </FormControl>
                           </FormItem>
                         )}
                       />
-                      <FormField
+                       <div className="space-y-1">
+                          <Label>Dirección y contacto</Label>
+                          <Input value={`${patient.address} / ${patient.phone} / ${patient.email}`} readOnly />
+                      </div>
+                       <FormField
                         control={methods.control}
-                        name="prepEtica"
+                        name="personaResponsable"
                         render={({ field }) => (
-                            <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                                <FormControl>
-                                    <Checkbox checked={field.value} onCheckedChange={field.onChange} />
-                                </FormControl>
-                                <div className="space-y-1 leading-none">
-                                    <FormLabel>
-                                    Recordatorio de principios éticos (Confidencialidad, No
-                      Maleficencia, etc.).
-                                    </FormLabel>
-                                </div>
-                            </FormItem>
+                          <FormItem>
+                            <FormLabel>Persona responsable o acompañante (si aplica)</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Nombre y relación" {...field} />
+                            </FormControl>
+                          </FormItem>
                         )}
-                        />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-medium">Checklist de Materiales</h3>
-                     <div className="pl-4 space-y-4">
-                        <FormField
-                            control={methods.control}
-                            name="matConsentimiento"
-                            render={({field}) => (
-                                <FormItem>
-                                    <FormLabel>Formularios de consentimiento informado</FormLabel>
-                                    <FormControl>
-                                        <Input type="file" onChange={(e) => field.onChange(e.target.files)}/>
-                                    </FormControl>
-                                </FormItem>
-                            )}
-                        />
-                        <div className="flex items-center space-x-2">
-                            <FormField control={methods.control} name="matReloj" render={({ field }) => (<FormItem className="flex items-center space-x-2"><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl><FormLabel>Reloj</FormLabel></FormItem>)} />
-                        </div>
-                        <FormField control={methods.control} name="otrosMateriales" render={({ field }) => (<FormItem><FormControl><Input className="mt-1" placeholder="[Otros materiales, ej: pañuelos, agua...]" {...field} /></FormControl></FormItem>)} />
-                    </div>
-                  </div>
+                      />
+                   </div>
                 </AccordionContent>
               </AccordionItem>
+
               <AccordionItem value="item-2">
                 <AccordionTrigger className="text-lg font-semibold">
-                  SECCIÓN 2: FASE DE INICIO (Minutos 0-10)
+                  2. Motivo de consulta
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                  <p className="text-sm text-muted-foreground">
-                    Objetivo: Establecer Rapport y Marco Ético.
-                  </p>
-                  <Textarea readOnly value="Frase de apertura ejemplo: 'Buenos días/tardes, [Nombre del Paciente]. Soy [Tu Nombre], psicólogo/a. Muchas gracias por venir.'" />
-                  <Textarea readOnly value="Explicación del Proceso y Confidencialidad: Explicar la confidencialidad y sus límites legales (riesgo de daño a sí mismo/otros, abuso a menores)." />
-                  <FormField control={methods.control} name="inicioConsentimiento" render={({ field }) => (<FormItem className="flex items-center space-x-2"><FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl><FormLabel>Obtener Consentimiento Informado Verbal: &quot;Antes de comenzar, ¿le parece bien si procedemos con la consulta entendiendo estos puntos?&quot;</FormLabel></FormItem>)} />
-                  <Textarea readOnly value="Establecimiento de Agenda: 'Hoy vamos a dedicar este tiempo a conocerle y entender qué le trae a consulta. La consulta durará aproximadamente [50-60] minutos.'" />
+                    <FormField control={methods.control} name="motivoConsulta" render={({ field }) => (<FormItem><FormLabel>Descripción breve del problema según el paciente o remitente.</FormLabel><FormControl><Textarea placeholder="Registre la respuesta del paciente aquí..." {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
               </AccordionItem>
+
               <AccordionItem value="item-3">
                 <AccordionTrigger className="text-lg font-semibold">
-                  SECCIÓN 3: FASE DE DESARROLLO (Minutos 10-45)
+                  3. Historia del problema actual
                 </AccordionTrigger>
-                <AccordionContent className="space-y-6 pt-2">
-                  <p className="text-sm text-muted-foreground">
-                    Objetivo: Recogida Exhaustiva de Información para la Historia Clínica.
-                  </p>
-                  <div className="space-y-2">
-                    <h3 className="font-semibold">
-                      A - Motivo de Consulta y Antecedentes
-                    </h3>
-                    <FormField control={methods.control} name="motivoConsulta" render={({ field }) => (<FormItem><FormLabel>Pregunta abierta clave: '¿Qué es lo que le ha traído aquí hoy?'</FormLabel><FormControl><Textarea placeholder="Registre la respuesta del paciente aquí." {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="seguimientoMotivo" render={({ field }) => (<FormItem><FormLabel>Preguntas de seguimiento: '¿Cuándo empezó? ¿Cómo ha evolucionado? ¿En qué situaciones aparece?'</FormLabel><FormControl><Textarea placeholder="Registre los detalles." {...field}/></FormControl></FormItem>)} />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-semibold">
-                      B - Historia Personal y Biográfica
-                    </h3>
-                     <FormField control={methods.control} name="historiaPersonal" render={({ field }) => (<FormItem><FormLabel>Áreas a cubrir: Historia familiar, desarrollo, académica/laboral, relaciones sociales/pareja, médica/psiquiátrica.</FormLabel><FormControl><Textarea placeholder="Preguntas ejemplo: '¿Cómo describiría su infancia? ¿Ha tenido tratamientos psicológicos o psiquiátricos previos?'" {...field}/></FormControl></FormItem>)} />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-semibold">
-                      C - Conducta, Cognición, Emoción y Fisiología
-                    </h3>
-                    <FormField control={methods.control} name="conducta" render={({ field }) => (<FormItem><FormLabel>Conducta: '¿Qué hace o evita cuando se siente [mal]?'</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="cognicion" render={({ field }) => (<FormItem><FormLabel>Cognición: '¿Qué pensamientos pasan por su cabeza en esos momentos?'</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="emocion" render={({ field }) => (<FormItem><FormLabel>Emoción: '¿Qué emociones le genera (tristeza, ansiedad, ira)?'</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="fisiologia" render={({ field }) => (<FormItem><FormLabel>Fisiología: '¿Nota algún cambio en su cuerpo (sueño, apetito, tensión)?'</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-semibold">
-                      D - Evaluación de Riesgo (OBLIGATORIA)
-                    </h3>
-                    <FormField control={methods.control} name="evaluacionRiesgo" render={({ field }) => (<FormItem><FormLabel>Preguntas directas y claras: 'En relación con todo lo que me ha contado, ¿ha tenido pensamientos de hacerse daño a sí mismo o a otras personas?'</FormLabel><FormControl><Textarea placeholder="Registre la respuesta y el plan de acción si es necesario." {...field}/></FormControl></FormItem>)} />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-semibold">E - Expectativas y Recursos</h3>
-                    <FormField control={methods.control} name="expectativas" render={({ field }) => (<FormItem><FormLabel>Expectativas: '¿Qué espera lograr con la terapia? ¿Ha probado algo antes que le haya ayudado?'</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="recursos" render={({ field }) => (<FormItem><FormLabel>Recursos: 'Hábleme de sus puntos fuertes o de las personas que le apoyan.'</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
-                  </div>
+                <AccordionContent className="space-y-4 pt-2">
+                    <FormField control={methods.control} name="historiaProblemaActual" render={({ field }) => (<FormItem><FormLabel>Inicio, duración, evolución, factores agravantes/mejoría, tratamientos previos.</FormLabel><FormControl><Textarea placeholder="Detalle la cronología y el contexto del problema..." {...field}/></FormControl></FormItem>)} />
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-4">
                 <AccordionTrigger className="text-lg font-semibold">
-                  SECCIÓN 4: FASE DE CIERRE (Minutos 45-60)
+                  4. Antecedentes personales
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-2">
-                    <p className="text-sm text-muted-foreground">
-                        Objetivo: Sintetizar y Pactar el Plan.
-                    </p>
-                    <FormField control={methods.control} name="resumenFeedback" render={({ field }) => (<FormItem><FormLabel>Resumen y Devolución (Feedback)</FormLabel><FormControl><Textarea placeholder="Frase ejemplo: 'Para asegurarme de haberle entendido bien, me gustaría resumir lo que he captado... [Hacer un resumen conciso]. ¿Lo he entendido correctamente?'" {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="impresionInicial" render={({ field }) => (<FormItem><FormLabel>Impresión Clínica Inicial</FormLabel><FormControl><Textarea placeholder="En lenguaje comprensible: 'Con lo que me cuenta, parece que podríamos estar ante [describir la problemática en términos no necesariamente diagnósticos].'" {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="propuestaObjetivos" render={({ field }) => (<FormItem><FormLabel>Propuesta de Objetivos e Intervención</FormLabel><FormControl><Textarea placeholder="'Lo que le propongo es trabajar inicialmente en [Objetivo 1], a través de [Breve descripción del enfoque terapéutico].'" {...field}/></FormControl></FormItem>)} />
-                    <FormField control={methods.control} name="acuerdoLogistico" render={({ field }) => (<FormItem><FormLabel>Acuerdo Logístico y Compromiso</FormLabel><FormControl><Textarea placeholder="'Le propongo que empecemos con sesiones [semanalmente/quincenalmente]. ¿Le vendría bien el día [Día] a la hora [Hora]?'" {...field}/></FormControl></FormItem>)} />
-                    <div className="space-y-2">
-                        <Label>Despedida</Label>
-                        <Textarea readOnly value="'Muchas gracias de nuevo por su confianza y por compartir su experiencia. Quedo a su disposición para lo que necesite hasta nuestra próxima sesión.'"/>
-                    </div>
+                  <FormField control={methods.control} name="antecedentesMedicos" render={({ field }) => (<FormItem><FormLabel>Médicos y neurológicos (enfermedades, accidentes, medicación)</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
+                  <FormField control={methods.control} name="antecedentesPsicologicos" render={({ field }) => (<FormItem><FormLabel>Psicológicos / psiquiátricos previos</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
+                  <FormField control={methods.control} name="desarrolloEvolutivo" render={({ field }) => (<FormItem><FormLabel>Desarrollo evolutivo (embarazo, parto, hitos del desarrollo)</FormLabel><FormControl><Textarea placeholder="Relevante en niños/adolescentes, pero también puede ser útil en adultos..." {...field}/></FormControl></FormItem>)} />
+                  <FormField control={methods.control} name="habitos" render={({ field }) => (<FormItem><FormLabel>Hábitos (sueño, alimentación, consumo de sustancias)</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-5">
+                <AccordionTrigger className="text-lg font-semibold">
+                  5. Antecedentes familiares
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-2">
+                    <FormField control={methods.control} name="antecedentesFamiliares" render={({ field }) => (<FormItem><FormLabel>Estructura familiar (genograma opcional)</FormLabel><FormControl><Textarea placeholder="Describa quiénes componen la familia nuclear y extensa..." {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="dinamicaFamiliar" render={({ field }) => (<FormItem><FormLabel>Dinámica y roles</FormLabel><FormControl><Textarea placeholder="¿Cómo es la relación entre los miembros? ¿Hay conflictos?" {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="historiaSaludMentalFamiliar" render={({ field }) => (<FormItem><FormLabel>Historia de salud mental o enfermedades hereditarias</FormLabel><FormControl><Textarea placeholder="Registre aquí..." {...field}/></FormControl></FormItem>)} />
+                </AccordionContent>
+              </AccordionItem>
+
+               <AccordionItem value="item-6">
+                <AccordionTrigger className="text-lg font-semibold">
+                  6. Historia académica y/o laboral
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-2">
+                    <FormField control={methods.control} name="historiaAcademicaLaboral" render={({ field }) => (<FormItem><FormLabel>Rendimiento, relaciones, logros o conflictos.</FormLabel><FormControl><Textarea placeholder="Describa la trayectoria y satisfacción en estas áreas..." {...field}/></FormControl></FormItem>)} />
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-7">
+                <AccordionTrigger className="text-lg font-semibold">
+                  7. Área social y emocional
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-2">
+                    <FormField control={methods.control} name="areaSocialEmocional" render={({ field }) => (<FormItem><FormLabel>Relaciones interpersonales, actividades recreativas, red de apoyo.</FormLabel><FormControl><Textarea placeholder="¿Cómo son sus relaciones con amigos, pareja? ¿Tiene hobbies? ¿En quién se apoya?" {...field}/></FormControl></FormItem>)} />
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-8">
+                <AccordionTrigger className="text-lg font-semibold">
+                  8. Evaluación del estado mental (Mental Status Exam)
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-2">
+                    <FormField control={methods.control} name="aparienciaConducta" render={({ field }) => (<FormItem><FormLabel>Apariencia, conducta, lenguaje</FormLabel><FormControl><Textarea placeholder="Observe y describa..." {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="animoAfecto" render={({ field }) => (<FormItem><FormLabel>Estado de ánimo y afecto</FormLabel><FormControl><Textarea placeholder="¿Cómo refiere sentirse? ¿Cómo se observa su expresión emocional?" {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="pensamiento" render={({ field }) => (<FormItem><FormLabel>Pensamiento (contenido y forma)</FormLabel><FormControl><Textarea placeholder="¿Ideas delirantes, obsesivas? ¿Curso del pensamiento coherente?" {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="orientacionMemoria" render={({ field }) => (<FormItem><FormLabel>Orientación, memoria, juicio e insight</FormLabel><FormControl><Textarea placeholder="Orientación en tiempo, espacio y persona. Memoria a corto/largo plazo. Capacidad de juicio y conciencia de enfermedad." {...field}/></FormControl></FormItem>)} />
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-9">
+                <AccordionTrigger className="text-lg font-semibold">
+                  9. Pruebas psicológicas aplicadas
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-2">
+                    <FormField control={methods.control} name="pruebasAplicadas" render={({ field }) => (<FormItem><FormLabel>Nombre de pruebas y resultados relevantes (si corresponde).</FormLabel><FormControl><Textarea placeholder="Ej: BDI-II: 25 (Depresión moderada)..." {...field}/></FormControl></FormItem>)} />
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-10">
+                <AccordionTrigger className="text-lg font-semibold">
+                  10. Diagnóstico y Asistente de IA
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-2">
+                    <FormDescription>Utilice el asistente de IA para generar hipótesis o registre su diagnóstico manualmente.</FormDescription>
+                    <DiagnosisTool />
+                    <FormField control={methods.control} name="diagnosticoClinico" render={({ field }) => (<FormItem><FormLabel>Diagnóstico clínico (DSM-5 / CIE-11)</FormLabel><FormControl><Textarea placeholder="Registre el diagnóstico final..." {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="formulacionClinica" render={({ field }) => (<FormItem><FormLabel>Formulación clínica (hipótesis integradora)</FormLabel><FormControl><Textarea placeholder="Una narrativa que explique el problema del paciente integrando todos los datos..." {...field}/></FormControl></FormItem>)} />
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-11">
+                <AccordionTrigger className="text-lg font-semibold">
+                  11. Plan de tratamiento / recomendaciones
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-2">
+                    <FormField control={methods.control} name="planTratamiento" render={({ field }) => (<FormItem><FormLabel>Tipo de intervención propuesta</FormLabel><FormControl><Textarea placeholder="Ej: Terapia Cognitivo-Conductual, Terapia Sistémica..." {...field}/></FormControl></FormItem>)} />
+                    <FormField control={methods.control} name="objetivosTerapeuticos" render={({ field }) => (<FormItem><FormLabel>Objetivos terapéuticos</FormLabel><FormControl><Textarea placeholder="Defina los objetivos a corto y largo plazo..." {...field}/></FormControl></FormItem>)} />
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-12">
+                <AccordionTrigger className="text-lg font-semibold">
+                  12. Consentimiento informado
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-2">
+                    <FormField
+                        control={methods.control}
+                        name="consentimientoInformado"
+                        render={({field}) => (
+                            <FormItem>
+                                <FormLabel>Autorización del paciente o tutor legal</FormLabel>
+                                <FormControl>
+                                    <Input type="file" onChange={(e) => field.onChange(e.target.files)}/>
+                                </FormControl>
+                                <FormDescription>Adjunte el documento de consentimiento informado firmado.</FormDescription>
+                            </FormItem>
+                        )}
+                    />
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
             
-            <div className="mt-6 space-y-6">
-                 <Accordion type="single" collapsible className="w-full">
-                     <AccordionItem value="item-5">
-                        <AccordionTrigger className="text-lg font-semibold">
-                        SECCIÓN 5: POST-CONSULTA Y ASISTENTE DE IA
-                        </AccordionTrigger>
-                        <AccordionContent className="space-y-4 pt-2">
-                            <p className="text-sm text-muted-foreground">
-                                Tareas del Psicólogo y Herramientas de IA.
-                            </p>
-                            <FormField control={methods.control} name="registroHistoria" render={({ field }) => (<FormItem><FormLabel>Registro en Historia Clínica</FormLabel><FormControl><Textarea placeholder="Completar la documentación de forma objetiva y precisa." {...field}/></FormControl></FormItem>)} />
-                            
-                            <DiagnosisTool />
-
-                            <FormField control={methods.control} name="planificacionSesion" render={({ field }) => (<FormItem><FormLabel>Planificación de la Próxima Sesión</FormLabel><FormControl><Textarea placeholder="Preparar la primera sesión de intervención centrada en [Objetivo 1]." {...field}/></FormControl></FormItem>)} />
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-                <div className="flex justify-end">
-                    <Button type="submit">Guardar Consulta</Button>
-                </div>
+            <div className="mt-8 flex justify-end">
+                <Button type="submit" size="lg">Guardar Consulta</Button>
             </div>
           </CardContent>
         </Card>

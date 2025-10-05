@@ -17,24 +17,25 @@ import { suggestDiagnosis, type DiagnosisHypothesis } from '@/ai/flows/suggest-d
 import { Skeleton } from '@/components/ui/skeleton';
 
 const fieldLabels: Record<string, string> = {
-  preparacionEntorno: 'Preparación del entorno',
-  revisionDocumentacion: 'Revisión de documentación previa',
-  motivoConsulta: 'Motivo de Consulta',
-  seguimientoMotivo: 'Seguimiento del Motivo de Consulta',
-  historiaPersonal: 'Historia Personal y Biográfica',
-  conducta: 'Análisis de Conducta',
-  cognicion: 'Análisis de Cognición',
-  emocion: 'Análisis de Emoción',
-  fisiologia: 'Análisis de Fisiología',
-  evaluacionRiesgo: 'Evaluación de Riesgo',
-  expectativas: 'Expectativas del Paciente',
-  recursos: 'Recursos y Puntos Fuertes del Paciente',
-  resumenFeedback: 'Resumen y Feedback',
-  impresionInicial: 'Impresión Clínica Inicial',
-  propuestaObjetivos: 'Propuesta de Objetivos',
-  acuerdoLogistico: 'Acuerdo Logístico',
-  registroHistoria: 'Registro Adicional en Historia Clínica',
-  planificacionSesion: 'Planificación Próxima Sesión',
+  estadoCivil: "Estado civil",
+  escolaridadOcupacion: "Escolaridad / Ocupación",
+  personaResponsable: "Persona responsable o acompañante",
+  motivoConsulta: "Motivo de consulta",
+  historiaProblemaActual: "Historia del problema actual",
+  antecedentesMedicos: "Antecedentes médicos y neurológicos",
+  antecedentesPsicologicos: "Antecedentes psicológicos / psiquiátricos",
+  desarrolloEvolutivo: "Desarrollo evolutivo",
+  habitos: "Hábitos (sueño, alimentación, etc.)",
+  antecedentesFamiliares: "Estructura familiar",
+  dinamicaFamiliar: "Dinámica y roles familiares",
+  historiaSaludMentalFamiliar: "Historia de salud mental familiar",
+  historiaAcademicaLaboral: "Historia académica y/o laboral",
+  areaSocialEmocional: "Área social y emocional",
+  aparienciaConducta: "Apariencia, conducta, lenguaje",
+  animoAfecto: "Estado de ánimo y afecto",
+  pensamiento: "Pensamiento (contenido y forma)",
+  orientacionMemoria: "Orientación, memoria, juicio e insight",
+  pruebasAplicadas: "Pruebas psicológicas aplicadas",
 };
 
 
@@ -73,9 +74,9 @@ export function DiagnosisTool() {
     const formValues = getValues();
     
     const consultationNotes = Object.entries(formValues)
-      .filter(([, value]) => typeof value === 'string' && value.trim() !== '')
+      .filter(([key, value]) => fieldLabels.hasOwnProperty(key) && typeof value === 'string' && value.trim() !== '')
       .map(([key, value]) => {
-        const label = fieldLabels[key] || key;
+        const label = fieldLabels[key];
         return `## ${label}:\n${value}`;
       })
       .join('\n\n---\n\n');
@@ -121,7 +122,7 @@ export function DiagnosisTool() {
             Asistente de Diagnóstico (DSM-5 / CIE-10)
         </CardTitle>
         <CardDescription>
-            Utilice la IA para generar posibles hipótesis diagnósticas. El asistente analizará automáticamente **todas las notas y campos que ha rellenado** en el formulario de consulta.
+            Utilice la IA para generar posibles hipótesis diagnósticas. El asistente analizará automáticamente **todas las notas que ha rellenado** en el formulario.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
