@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-export const ReportContextEnum = z.enum([
+const ReportContextEnum = z.enum([
   'INFANTIL/ESCOLAR',
   'EDUCATIVO/ACADÉMICO',
   'CLÍNICO/TERAPÉUTICO',

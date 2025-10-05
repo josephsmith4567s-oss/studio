@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import {
   generatePsychologicalReport,
-  ReportContextEnum,
   type ReportContext,
 } from '@/ai/flows/generate-psychological-report';
 import { Button } from '@/components/ui/button';
@@ -20,6 +19,17 @@ import { cn } from '@/lib/utils';
 interface PsychologicalReportToolProps {
   patient: Patient;
 }
+
+const reportContextOptions: ReportContext[] = [
+  'INFANTIL/ESCOLAR',
+  'EDUCATIVO/ACADÉMICO',
+  'CLÍNICO/TERAPÉUTICO',
+  'LABORAL/ORGANIZACIONAL',
+  'FORENSE/LEGAL',
+  'NEUROPSICOLÓGICO',
+  'INSTITUCIONAL',
+  'ORIENTACIÓN VOCACIONAL',
+];
 
 export function PsychologicalReportTool({ patient }: PsychologicalReportToolProps) {
   const [selectedContext, setSelectedContext] = useState<ReportContext | null>(null);
@@ -81,7 +91,7 @@ export function PsychologicalReportTool({ patient }: PsychologicalReportToolProp
       <div>
         <h3 className="font-semibold mb-2">Paso 1: Seleccione el Contexto del Informe</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-          {ReportContextEnum.options.map((context) => (
+          {reportContextOptions.map((context) => (
             <Button
               key={context}
               variant={selectedContext === context ? 'default' : 'outline'}
