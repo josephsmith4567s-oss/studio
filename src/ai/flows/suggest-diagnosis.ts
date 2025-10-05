@@ -15,7 +15,7 @@ const SuggestDiagnosisInputSchema = z.object({
 });
 export type SuggestDiagnosisInput = z.infer<typeof SuggestDiagnosisInputSchema>;
 
-export const DiagnosisHypothesisSchema = z.object({
+const DiagnosisHypothesisSchema = z.object({
   disorderName: z
     .string()
     .describe('The name of the suspected psychological disorder.'),
