@@ -1,5 +1,11 @@
 'use client';
 
+import { useMemo } from 'react';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { useCollection } from 'react-firebase-hooks/firestore';
+import { collection, query, where } from 'firebase/firestore';
+
 import {
   Card,
   CardContent,
@@ -15,12 +21,24 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { patients } from '@/lib/data';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { db, useAuth } from '@/firebase';
+import { patientConverter } from '@/lib/data';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function ConsultationPage() {
   const router = useRouter();
+  const { user } = useAuth();
+
+  const patientsQuery = useMemo(() => {
+    if (!user) return undefined;
+    return query(
+      collection(db, 'patients').withConverter(patientConverter),
+      where('psychologistId', '==', user.uid)
+    );
+  }, [user]);
+
+  const [patientsSnapshot, loading, error] = useCollection(patientsQuery);
+  const patients = patientsSnapshot?.docs.map((doc) => doc.data());
 
   const handlePatientSelect = (patientId: string) => {
     router.push(`/consultation/${patientId}`);
@@ -46,7 +64,25 @@ export default function ConsultationPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {patients.length > 0 ? (
+             {loading && (
+              <>
+                <TableRow>
+                  <TableCell className="hidden sm:table-cell">
+                    <Skeleton className="aspect-square rounded-full h-16 w-16" />
+                  </TableCell>
+                  <TableCell><Skeleton className="h-5 w-28" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-32" /></TableCell>
+                </TableRow>
+                 <TableRow>
+                  <TableCell className="hidden sm:table-cell">
+                    <Skeleton className="aspect-square rounded-full h-16 w-16" />
+                  </TableCell>
+                  <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-40" /></TableCell>
+                </TableRow>
+              </>
+            )}
+            {!loading && patients && patients.length > 0 ? (
               patients.map((patient) => (
                 <TableRow
                   key={patient.id}
@@ -68,11 +104,20 @@ export default function ConsultationPage() {
                 </TableRow>
               ))
             ) : (
+              !loading && (
               <TableRow>
                 <TableCell colSpan={3} className="h-24 text-center">
                   No hay pacientes aún. Primero debe dar de alta a sus pacientes.
                 </TableCell>
               </TableRow>
+              )
+            )}
+            {error && (
+                <TableRow>
+                    <TableCell colSpan={3} className="h-24 text-center text-red-500">
+                        Error al cargar los pacientes: {error.message}
+                    </TableCell>
+                </TableRow>
             )}
           </TableBody>
         </Table>
