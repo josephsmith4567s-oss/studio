@@ -30,8 +30,9 @@ import { SummarizeHistory } from './summarize-history';
 import { useDocument } from 'react-firebase-hooks/firestore';
 import { doc } from 'firebase/firestore';
 import { db } from '@/firebase';
-import { patientConverter } from '@/lib/data';
+import { patientConverter, appointments } from '@/lib/data';
 import PatientDetailLoading from './loading';
+import Link from 'next/link';
 
 export default function PatientDetailPage({ params }: { params: { id: string } }) {
 
@@ -48,6 +49,12 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
     console.error(error);
     notFound();
   }
+  
+  const patientAppointments = appointments.filter(a => a.patient.id === patient.id);
+  const upcomingAppointment = patientAppointments
+      .filter(appt => appt.startTime > new Date() && appt.status === 'Scheduled')
+      .sort((a, b) => a.startTime.getTime() - b.startTime.getTime())[0];
+
 
   return (
     <div className="grid gap-4 md:gap-8 lg:grid-cols-3">
@@ -91,24 +98,27 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            <TableRow>
-                                <TableCell className="font-medium">{format(new Date(), 'PPP', { locale: es })}</TableCell>
-                                <TableCell>Telemedicina</TableCell>
-                                <TableCell><Badge variant="outline" className="text-green-600 border-green-200 bg-green-50">Completada</Badge></TableCell>
-                                <TableCell><Button variant="outline" size="sm">Ver Notas</Button></TableCell>
-                            </TableRow>
-                            <TableRow>
-                                <TableCell className="font-medium">{format(new Date('2023-10-15'), 'PPP', { locale: es })}</TableCell>
-                                <TableCell>Revisión de Rutina</TableCell>
-                                <TableCell><Badge variant="outline" className="text-green-600 border-green-200 bg-green-50">Completada</Badge></TableCell>
-                                <TableCell><Button variant="outline" size="sm">Ver Notas</Button></TableCell>
-                            </TableRow>
-                             <TableRow>
-                                <TableCell className="font-medium">{format(new Date('2023-09-01'), 'PPP', { locale: es })}</TableCell>
-                                <TableCell>Consulta Inicial</TableCell>
-                                <TableCell><Badge variant="outline" className="text-red-600 border-red-200 bg-red-50">Cancelada</Badge></TableCell>
-                                 <TableCell></TableCell>
-                            </TableRow>
+                            {patientAppointments.length > 0 ? patientAppointments.map(appt => (
+                                <TableRow key={appt.id}>
+                                    <TableCell className="font-medium">{format(appt.startTime, 'PPP p', { locale: es })}</TableCell>
+                                    <TableCell>{appt.type}</TableCell>
+                                    <TableCell>
+                                        <Badge variant="outline" className={
+                                            appt.status === 'Completed' ? 'text-green-600 border-green-200 bg-green-50' : 
+                                            appt.status === 'Cancelled' ? 'text-red-600 border-red-200 bg-red-50' : ''
+                                        }>
+                                            {appt.status === 'Completed' ? 'Completada' : appt.status === 'Scheduled' ? 'Programada' : 'Cancelada'}
+                                        </Badge>
+                                    </TableCell>
+                                    <TableCell>
+                                        {appt.status === 'Completed' && <Button variant="outline" size="sm">Ver Notas</Button>}
+                                    </TableCell>
+                                </TableRow>
+                            )) : (
+                                <TableRow>
+                                    <TableCell colSpan={4} className="h-24 text-center">No hay citas registradas.</TableCell>
+                                </TableRow>
+                            )}
                         </TableBody>
                     </Table>
                 </CardContent>
@@ -154,17 +164,30 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
                  <CardDescription>Detalles de la siguiente sesión programada.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                <div className="flex items-center gap-4">
-                    <CalendarIcon className="h-8 w-8 text-muted-foreground" />
-                    <div>
-                        <p className="font-semibold">{format(new Date(), "EEEE, d 'de' MMMM", { locale: es })}</p>
-                        <p className="text-sm text-muted-foreground">10:00 AM - Telemedicina</p>
+                {upcomingAppointment ? (
+                    <>
+                    <div className="flex items-center gap-4">
+                        <CalendarIcon className="h-8 w-8 text-muted-foreground" />
+                        <div>
+                            <p className="font-semibold">{format(upcomingAppointment.startTime, "EEEE, d 'de' MMMM", { locale: es })}</p>
+                            <p className="text-sm text-muted-foreground">{format(upcomingAppointment.startTime, "p", { locale: es })} - {upcomingAppointment.type}</p>
+                        </div>
                     </div>
-                </div>
-                 <div className="flex gap-2">
-                    <Button className="w-full">Unirse a Videollamada</Button>
-                    <Button variant="outline" className="w-full">Reprogramar</Button>
-                 </div>
+                    <div className="flex gap-2">
+                        <Button className="w-full">Unirse a Videollamada</Button>
+                        <Button asChild variant="outline" className="w-full">
+                           <Link href="/schedule">Reprogramar</Link>
+                        </Button>
+                    </div>
+                    </>
+                ) : (
+                    <div className="text-center py-4">
+                        <p className="text-sm text-muted-foreground">No hay citas próximas para este paciente.</p>
+                         <Button asChild size="sm" variant="link" className="mt-1">
+                           <Link href="/schedule">Agendar Cita</Link>
+                        </Button>
+                    </div>
+                )}
             </CardContent>
          </Card>
       </div>

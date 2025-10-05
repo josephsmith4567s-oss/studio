@@ -23,7 +23,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { db, useAuth } from '@/firebase';
-import { patientConverter, Patient } from '@/lib/data';
+import { patientConverter, Patient, appointments } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -82,6 +82,13 @@ export default function DashboardPage() {
   const totalPatients = patients.length;
   const recentPatients = recentPatientsSnapshot?.docs.map((doc) => doc.data());
 
+  const upcomingAppointment = useMemo(() => {
+    const now = new Date();
+    return appointments
+      .filter(appt => appt.startTime > now && appt.status === 'Scheduled')
+      .sort((a, b) => a.startTime.getTime() - b.startTime.getTime())[0];
+  }, []);
+
   const genderData = useMemo(() => {
     const counts = patients.reduce(
       (acc, patient) => {
@@ -111,10 +118,12 @@ export default function DashboardPage() {
     }
 
     patients.forEach(patient => {
-      const monthName = format(patient.lastVisit, 'MMM', { locale: es });
-      if (monthCounts.hasOwnProperty(monthName)) {
-        monthCounts[monthName]++;
-      }
+        if (patient.lastVisit) {
+            const monthName = format(patient.lastVisit, 'MMM', { locale: es });
+            if (monthCounts.hasOwnProperty(monthName)) {
+                monthCounts[monthName]++;
+            }
+        }
     });
 
     return monthOrder.map(month => ({ month, total: monthCounts[month] }));
@@ -157,17 +166,30 @@ export default function DashboardPage() {
                 <CardTitle>Próxima Cita</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-                <div className="flex items-center gap-2">
-                    <CalendarIcon className="h-5 w-5 text-muted-foreground" />
-                    <div>
-                        <p className="text-sm font-semibold">{format(new Date(), "EEEE, d 'de' MMMM", { locale: es })}</p>
-                        <p className="text-xs text-muted-foreground">10:00 AM - con Ana Pérez (Telemedicina)</p>
+                {upcomingAppointment ? (
+                    <>
+                    <div className="flex items-center gap-2">
+                        <CalendarIcon className="h-5 w-5 text-muted-foreground" />
+                        <div>
+                            <p className="text-sm font-semibold">{format(upcomingAppointment.startTime, "EEEE, d 'de' MMMM", { locale: es })}</p>
+                            <p className="text-xs text-muted-foreground">{format(upcomingAppointment.startTime, "p", { locale: es })} - con {upcomingAppointment.patient.name} ({upcomingAppointment.type})</p>
+                        </div>
                     </div>
-                </div>
-                 <div className="flex gap-2 pt-2">
-                    <Button size="sm" className="w-full">Unirse</Button>
-                    <Button size="sm" variant="outline" className="w-full">Reprogramar</Button>
-                 </div>
+                    <div className="flex gap-2 pt-2">
+                        <Button size="sm" className="w-full">Unirse</Button>
+                        <Button asChild size="sm" variant="outline" className="w-full">
+                           <Link href="/schedule">Reprogramar</Link>
+                        </Button>
+                    </div>
+                    </>
+                ) : (
+                    <div className="flex flex-col items-center justify-center text-center h-full">
+                        <p className="text-sm text-muted-foreground">No tienes citas próximas.</p>
+                        <Button asChild size="sm" variant="link" className="mt-1">
+                           <Link href="/schedule">Agendar Cita</Link>
+                        </Button>
+                    </div>
+                )}
             </CardContent>
          </Card>
         

@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search, Send } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { conversations, Conversation } from '@/lib/data';
+import { conversations, Conversation, Patient } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 

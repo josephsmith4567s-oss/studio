@@ -1,11 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useCollection } from 'react-firebase-hooks/firestore';
-import { collection, query, where } from 'firebase/firestore';
-
 import {
   Card,
   CardContent,
@@ -21,9 +17,13 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useCollection } from 'react-firebase-hooks/firestore';
+import { collection, query, where } from 'firebase/firestore';
 import { db, useAuth } from '@/firebase';
 import { patientConverter } from '@/lib/data';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
 
 export default function ConsultationPage() {
   const router = useRouter();
@@ -68,14 +68,14 @@ export default function ConsultationPage() {
               <>
                 <TableRow>
                   <TableCell className="hidden sm:table-cell">
-                    <Skeleton className="aspect-square rounded-full h-16 w-16" />
+                    <Skeleton className="aspect-square rounded-full h-12 w-12" />
                   </TableCell>
                   <TableCell><Skeleton className="h-5 w-28" /></TableCell>
                   <TableCell><Skeleton className="h-5 w-32" /></TableCell>
                 </TableRow>
                  <TableRow>
                   <TableCell className="hidden sm:table-cell">
-                    <Skeleton className="aspect-square rounded-full h-16 w-16" />
+                    <Skeleton className="aspect-square rounded-full h-12 w-12" />
                   </TableCell>
                   <TableCell><Skeleton className="h-5 w-24" /></TableCell>
                   <TableCell><Skeleton className="h-5 w-40" /></TableCell>
@@ -90,14 +90,14 @@ export default function ConsultationPage() {
                   onClick={() => handlePatientSelect(patient.id)}
                 >
                   <TableCell className="hidden sm:table-cell">
-                    <Image
-                      alt="Avatar del paciente"
-                      className="aspect-square rounded-full object-cover"
-                      height="64"
-                      src={patient.avatar}
-                      width="64"
-                      data-ai-hint="person portrait"
-                    />
+                    <Avatar className="h-12 w-12">
+                      <AvatarImage
+                        alt="Avatar del paciente"
+                        src={patient.avatar}
+                        data-ai-hint="person portrait"
+                      />
+                       <AvatarFallback>{patient.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
                   </TableCell>
                   <TableCell className="font-medium">{patient.name}</TableCell>
                   <TableCell>{patient.email}</TableCell>
